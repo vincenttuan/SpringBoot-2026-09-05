@@ -7,6 +7,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.example.demo.dto.OrderDto;
+import com.example.demo.model.Order;
 import com.example.demo.model.OrderItem;
 import com.example.demo.model.Staff;
 import com.example.demo.repository.OrderRepository;
@@ -46,5 +47,28 @@ public class OrderService {
 	private OrderDto.StaffDto toStaffDto(Staff staff) {
 		return new OrderDto.StaffDto(staff.getId(), staff.getName());
 	}
+	
+	// 將 Order 轉 OrderDto
+	private OrderDto toOrderDto(Order order) {
+		// 明細
+		List<OrderDto.ItemDto> items = order.getItems().stream().map(this::toItemDto).toList();
+		// 處理人員
+		List<OrderDto.StaffDto> staffs = order.getStaffs().stream().map(this::toStaffDto).toList();
+		// 總計
+		long total = items.stream().mapToLong(OrderDto.ItemDto::getSubTotal).sum();
+		// 發票
+		String invoiceNo = order.getInvoice() == null ? null : order.getInvoice().getInvoiceNo(); 
+		
+		return new OrderDto(order.getId(),
+				order.getStatus(),
+				total,
+				invoiceNo,
+				items,
+				staffs
+		);
+		
+		
+	}
+	
 	
 }
