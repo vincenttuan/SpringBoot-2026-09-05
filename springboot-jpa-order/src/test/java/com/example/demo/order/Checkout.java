@@ -44,14 +44,14 @@ public class Checkout {
 		order.setStatus(OrderStatus.PAID);
 		
 		// 儲存發票
-		invoiceRepository.save(invoice);
+		Invoice savedInvoice = invoiceRepository.save(invoice);
 		
 		// 同步給 order 做反向關聯
-		order.setInvoice(invoice);
+		order.setInvoice(savedInvoice);
 		
 		System.out.println("訂單編號: " + order.getId());
 		System.out.println("訂單狀態: " + order.getStatus());
-		System.out.println("發票號碼: " + invoice.getInvoiceNo());
+		System.out.println("發票號碼: " + savedInvoice.getInvoiceNo());
 		
 	}
 	
