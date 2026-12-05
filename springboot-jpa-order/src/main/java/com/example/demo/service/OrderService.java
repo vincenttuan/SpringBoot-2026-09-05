@@ -26,7 +26,7 @@ public class OrderService {
 	
 	// 查詢所有訂單
 	public List<OrderDto> findAll() {
-		return null;
+		return orderRepository.findAll().stream().map(this::toOrderDto).toList();
 	}
 	
 	// -- 共用方法 -----------------------------
@@ -66,8 +66,6 @@ public class OrderService {
 				items,
 				staffs
 		);
-		
-		
 	}
 	
 	
