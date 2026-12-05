@@ -50,7 +50,7 @@ public class Order {
 	
 	// -- 關聯配置 --------------------------------------------------------
 	// fetch = FetchType.LAZY (預設不查"多"方, 有用到才會查(須加上:@Transactional(readOnly = true)))
-	// fetch = FetchType.EAGER (一律都會自動查"多"方)
+	// fetch = FetchType.EAGER (一律都會自動查"多"方, @Transactional(readOnly = true) 可加可不加)
 	// mappedBy: 由 OrderItem.order 來維護關係
 	// CascadeType.PERSIST: 新增訂單時連帶新增明細(聯集新增)
 	// orphanRemoval = true: 移除關聯時將明細一併刪除
