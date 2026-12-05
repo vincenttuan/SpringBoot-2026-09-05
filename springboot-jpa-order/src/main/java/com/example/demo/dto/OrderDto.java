@@ -1,5 +1,12 @@
 package com.example.demo.dto;
 
+import java.util.List;
+
+import com.example.demo.model.OrderStatus;
+
+import lombok.AllArgsConstructor;
+import lombok.Data;
+
 /**
  * 這個 DTO 只負責回傳資料，不負責操作資料庫。
  * 
@@ -39,6 +46,35 @@ package com.example.demo.dto;
   }
  * 
  * */
+@Data
+@AllArgsConstructor
 public class OrderDto {
-
+	
+	private Integer id;
+	private OrderStatus status;
+	private Long total;
+	private String invoiceNo;
+	private List<ItemDto> items;
+	private List<StaffDto> staffs;
+	
+	// 明細格式
+	@Data
+	@AllArgsConstructor
+	public static class ItemDto {
+		private Integer id;
+        private Integer productId;
+        private String productName;
+        private Integer quantity;
+        private Integer unitPrice;
+        private Long subTotal;
+	}
+	
+	// 處理人員格式
+	@Data
+	@AllArgsConstructor
+	public static class StaffDto {
+		private Integer id;
+		private String name;
+	}
+	
 }
