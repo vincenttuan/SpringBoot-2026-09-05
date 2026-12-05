@@ -19,6 +19,7 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.JoinTable;
 import jakarta.persistence.ManyToMany;
 import jakarta.persistence.OneToMany;
+import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 import jakarta.persistence.UniqueConstraint;
 import lombok.Getter;
@@ -75,6 +76,9 @@ public class Order {
 			)
 	)
 	private Set<Staff> staffs = new LinkedHashSet<>();
+	
+	@OneToOne(mappedBy = "order")
+	private Invoice invoice;
 	
 	// 新增入口: 保證雙向同步
 	public void addItem(OrderItem item) {
