@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 | 加入明細 | POST | /orders/{orderId}/items | 無 |
 | 修改數量 | PATCH | /orders/{orderId}/items/{itemId}/update | _method=PATCH |
 | 刪除明細 | DELETE | /orders/{orderId}/items/{itemId}/delete | _method=DELETE |
-| 指派人員 | PUT | /orders/{orderId}/staffs | _method=PUT |
+| 指派人員 | POST | /orders/{orderId}/staffs | 無 |
 | 解除指派 | DELETE | /orders/{orderId}/staffs/{staffId} | _method=DELETE |
 | 結帳 | POST | /orders/{orderId}/checkout | 無 |
 | 取消訂單 | PATCH | /orders/{orderId}/cancel | _method=PATCH
