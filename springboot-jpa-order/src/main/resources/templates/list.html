@@ -25,10 +25,10 @@
 						<th>操作</th>
 					</tr>
 				</thead>
-				<tbody>
+				<tbody th:each="order : ${orders}">
 					<!-- 1.主訂單資訊 -->
 					<!-- 逐筆取出 orders, 每一筆叫做 order -->
-					<tr th:each="order : ${orders}">
+					<tr>
 						<th th:text="${order.id}"></th>
 						<th th:text="${order.status}"></th>
 						<th th:text="${order.total}"></th>
@@ -39,7 +39,8 @@
 					<!-- 2.訂單商品細目 (有明細才顯示) -->
 					<tr>
 						<td colspan="5">
-							<table border="1"
+							<table th:unless="${#lists.isEmpty(order.items)}"
+								   border="1"
 								   cellpadding="5"
 				   				   style="border-collapse: collapse; width: 100%; border: 1px solid #ddd;">
 								<thead>
