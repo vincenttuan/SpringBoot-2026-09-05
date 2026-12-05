@@ -26,6 +26,7 @@
 					</tr>
 				</thead>
 				<tbody>
+					<!-- 1.主訂單資訊 -->
 					<!-- 逐筆取出 orders, 每一筆叫做 order -->
 					<tr th:each="order : ${orders}">
 						<th th:text="${order.id}"></th>
@@ -35,6 +36,31 @@
 						<th></th>
 					</tr>
 					
+					<!-- 2.訂單商品細目 (有明細才顯示) -->
+					<tr>
+						<td colspan="5">
+							<table>
+								<thead>
+									<tr>
+										<th>明細編號</th>
+										<th>商品名稱</th>
+										<th>單價</th>
+										<th>數量</th>
+										<th>小計</th>
+									</tr>
+								</thead>
+								<tbody>
+									<tr th:each="item : ${order.items}">
+										<td th:text="${item.id}"></td>
+										<td th:text="${item.productName}"></td>
+										<td th:text="${item.unitPrice}"></td>
+										<td th:text="${item.quantity}"></td>
+										<td th:text="${item.subTotal}"></td>
+									</tr>
+								</tbody>
+							</table>
+						</td>
+					</tr>
 				</tbody>
 				
 			</table>
