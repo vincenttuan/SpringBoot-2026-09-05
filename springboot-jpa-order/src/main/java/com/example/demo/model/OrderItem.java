@@ -48,5 +48,11 @@ public class OrderItem {
 	public Integer getSubTotal() {
 		return unitPrice * quantity; // 小計 = 單位價格 * 數量
 	}
+
+	@Override
+	public String toString() {
+		return "OrderItem [id=" + id + ", quantity=" + quantity + ", unitPrice=" + unitPrice + "]";
+	}
+	
 	
 }

@@ -26,7 +26,7 @@ public class Read_OrderAndItems {
 			// 訂單主檔
 			System.out.println(order);
 			// 訂單明細檔
-			System.out.println(order.getItems());
+			System.out.println("\t -> " + order.getItems());
 		});
 		
 	}
