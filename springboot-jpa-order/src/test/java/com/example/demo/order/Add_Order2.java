@@ -32,7 +32,12 @@ public class Add_Order2 {
 		// 取得商品
 		Product usb = productRepository.findByName("USB線").get();
 		Product hdmi = productRepository.findByName("HDMI線").get();
-		Product vga = productRepository.findByName("VGA線").get();
+		Product vga = productRepository.findByName("VGA線").orElseGet(() -> {
+			Product newProduct = new Product();
+			newProduct.setName("VGA");
+			newProduct.setPrice(50);
+			return productRepository.save(newProduct); // 將新的商品存入到資料庫, 這樣後續的流程才有此商品的主鍵與內容使用
+		});
 		
 		// 建立細目
 		OrderItem item1 = new OrderItem();
