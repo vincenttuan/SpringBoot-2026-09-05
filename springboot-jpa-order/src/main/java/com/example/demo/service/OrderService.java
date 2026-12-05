@@ -8,6 +8,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.example.demo.dto.OrderDto;
 import com.example.demo.model.OrderItem;
+import com.example.demo.model.Staff;
 import com.example.demo.repository.OrderRepository;
 
 /**
@@ -41,5 +42,9 @@ public class OrderService {
 		);
 	}
 	
+	// 將 Staff 轉 OrderDto.StaffDto
+	private OrderDto.StaffDto toStaffDto(Staff staff) {
+		return new OrderDto.StaffDto(staff.getId(), staff.getName());
+	}
 	
 }
