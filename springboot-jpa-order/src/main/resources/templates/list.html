@@ -9,7 +9,33 @@
 		
 		<fieldset>
 			<legend>訂單列表</legend>
+			 
 			<p th:text="${orders}" />
+			
+			<table th:unless="${#lists.isEmpty(orders)}" border="1">
+				<thead>
+					<tr>
+						<th>訂單編號</th>
+						<th>訂單狀態</th>
+						<th>總金額</th>
+						<th>發票號碼</th>
+						<th>操作</th>
+					</tr>
+				</thead>
+				<tbody>
+					<!-- 逐筆取出 orders, 每一筆叫做 order -->
+					<tr th:each="order : ${orders}">
+						<th th:text="${order.id}"></th>
+						<th th:text="${order.status}"></th>
+						<th th:text="${order.total}"></th>
+						<th th:text="${order.invoiceNo}"></th>
+						<th></th>
+					</tr>
+					
+				</tbody>
+				
+			</table>
+			 
 		</fieldset>
 		
 		
