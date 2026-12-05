@@ -2,6 +2,7 @@ package com.example.demo.form;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
+import lombok.Data;
 
 /**
  * 結帳專用
@@ -9,6 +10,7 @@ import jakarta.validation.constraints.Pattern;
    "invoiceNo": "GH00000001"
  }
  * */
+@Data
 public class CheckoutForm {
 	
 	@NotBlank(message = "{invoiceNo.required}")
