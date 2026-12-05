@@ -1,7 +1,12 @@
 package com.example.demo.controller;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+
+import com.example.demo.service.OrderService;
 
 /**
 | 功能 | Spring 接收的方法 | 網址 | 隱藏欄位 |
@@ -28,4 +33,17 @@ import org.springframework.web.bind.annotation.RequestMapping;
 @RequestMapping("/orders")
 public class OrderController {
 	
+	@Autowired
+	private OrderService orderService;
+	
+	// 訂單列表
+	@GetMapping
+	public String list(Model model) {
+		model.addAttribute("orders", orderService.findAll());
+		return "list";
+	}
+	
 }
+
+
+
