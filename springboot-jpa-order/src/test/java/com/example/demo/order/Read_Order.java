@@ -24,6 +24,7 @@ public class Read_Order {
 		
 		orders.forEach(order -> {
 			System.out.println(order);
+			System.out.println(order.getItems());
 		});
 		
 	}
