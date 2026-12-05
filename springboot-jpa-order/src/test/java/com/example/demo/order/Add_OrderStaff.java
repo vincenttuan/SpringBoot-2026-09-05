@@ -33,11 +33,9 @@ public class Add_OrderStaff {
 		
 		// 3. 查詢可指派人員
 		Staff staff1 = staffRepository.findById(98001).orElseThrow(() -> new RuntimeException("查無指派人員"));
-		Staff staff2 = staffRepository.findById(98002).orElseThrow(() -> new RuntimeException("查無指派人員"));
 		
 		// 4. 將訂單存入指派人員
 		order.addStaff(staff1);
-		order.addStaff(staff2);
 		
 		System.out.println("order assign staffs ok!");
 	}

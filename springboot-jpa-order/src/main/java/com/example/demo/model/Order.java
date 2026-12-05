@@ -90,5 +90,14 @@ public class Order {
 		item.setOrder(null);
 	}
 	
+	// 將人員加入到訂單
+	public void addStaff(Staff staff) {
+		staffs.add(staff);
+	}
+	
+	// 將人員從訂單中移除
+	public void removeStaff(Staff staff) {
+		staffs.remove(staff);
+	}
 	
 }
