@@ -11,10 +11,13 @@ import org.springframework.transaction.annotation.Transactional;
 import com.example.demo.dto.OrderDto;
 import com.example.demo.form.OrderItemForm;
 import com.example.demo.form.StaffForm;
+import com.example.demo.model.Invoice;
 import com.example.demo.model.Order;
 import com.example.demo.model.OrderItem;
+import com.example.demo.model.OrderStatus;
 import com.example.demo.model.Product;
 import com.example.demo.model.Staff;
+import com.example.demo.repository.InvoiceRepository;
 import com.example.demo.repository.OrderRepository;
 import com.example.demo.repository.ProductRepository;
 import com.example.demo.repository.StaffRepository;
@@ -36,6 +39,9 @@ public class OrderService {
 	
 	@Autowired
 	private StaffRepository staffRepository;
+
+	@Autowired
+	private InvoiceRepository invoiceRepository;
 
 	// 查詢所有訂單
 	public List<OrderDto> findAll() {
@@ -77,6 +83,26 @@ public class OrderService {
 		
 		// 3.加入人員
 		order.addStaff(staff);
+	}
+	
+	// 結帳
+	public void checkout(Integer orderId) {
+		// 1.取得訂單
+		Order order = getOrder(orderId);
+		
+		// 2.設定訂單狀態
+		order.setStatus(OrderStatus.PAID);
+		
+		// 3.取得發票號碼
+		String invoiceNo = invoiceRepository.nextInvoiceNo();
+		
+		// 4. 建立發票檔
+		Invoice invoice = new Invoice();
+		invoice.setInvoiceNo(invoiceNo);
+		invoice.setOrder(order);
+		
+		// 5.將新的發票檔存入到資料庫中
+		invoiceRepository.save(invoice);
 	}
 	
 	// -- 共用方法 -----------------------------
