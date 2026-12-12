@@ -17,6 +17,29 @@
 		<hr />
 		<h2>商品明細</h2>
 		<p th:text="${order.items}"></p>
+		<table border="1">
+			<thead>
+				<tr>
+					<th>編號</th>
+					<th>品名</th>
+					<th>單價</th>
+					<th>數量</th>
+					<th>小計</th>
+					<th>操作</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr th:each="item : ${order.items}">
+					<td th:text="${item.id}"></td>
+					<td th:text="${item.productName}"></td>
+					<td th:text="${item.unitPrice}"></td>
+					<td th:text="${item.quantity}"></td>
+					<td th:text="${item.subTotal}"></td>
+					<td></td>
+				</tr>
+			</tbody>
+			
+		</table>
 		
 		<hr />
 		<h2>處理人員</h2>
