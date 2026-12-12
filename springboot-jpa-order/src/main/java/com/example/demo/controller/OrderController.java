@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 import com.example.demo.dto.OrderDto;
 import com.example.demo.form.OrderItemForm;
+import com.example.demo.form.StaffForm;
 import com.example.demo.service.OrderService;
 
 /**
@@ -70,6 +71,15 @@ public class OrderController {
 		return "redirect:/orders/" + orderId;
 	}
 	
+	// 加入處理人員 | POST | /orders/{orderId}/staffs
+	@PostMapping("/{orderId}/staffs")
+	public String addStaff(@PathVariable Integer orderId, StaffForm staffForm) {
+		// 加入處理人員
+		orderService.addStaff(orderId, staffForm);
+		
+		// 建立成功, 返回到 detail.html 頁面
+		return "redirect:/orders/" + orderId;
+	}
 	
 }
 
