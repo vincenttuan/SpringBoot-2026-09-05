@@ -1,6 +1,5 @@
 package com.example.demo.service;
 
-import com.example.demo.controller.OrderController;
 import java.util.List;
 import java.util.NoSuchElementException;
 
@@ -10,6 +9,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.example.demo.dto.OrderDto;
 import com.example.demo.form.OrderItemForm;
+import com.example.demo.form.QuantityForm;
 import com.example.demo.form.StaffForm;
 import com.example.demo.model.Invoice;
 import com.example.demo.model.Order;
@@ -128,6 +128,18 @@ public class OrderService {
 		
 		// 2.解除指派
 		order.getStaffs().removeIf(staff -> staff.getId().equals(staffId));
+	}
+	
+	// 修改數量
+	public void updateQuantity(Integer orderId, Integer itemId, QuantityForm quantityForm) {
+		// 1.取得訂單
+		Order order = getOrder(orderId);
+		
+		// 2.取得訂單細目
+		OrderItem item = getItem(itemId);
+		
+		// 3.修改數量
+		item.setQuantity(quantityForm.getQuantity());
 	}
 	
 	// -- 共用方法 -----------------------------
