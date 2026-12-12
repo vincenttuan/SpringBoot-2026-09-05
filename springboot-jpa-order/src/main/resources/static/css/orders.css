@@ -1,21 +1,19 @@
 /* =========================================
-   1. 基礎設定與青天白日滿地紅色彩系統
+   1. 基礎設定與耶誕節慶色彩系統
    ========================================= */
 :root {
-    --primary: #000095;          /* 主色調：青天藍 */
-    --primary-hover: #00006e;
-    --crimson: #c8102e;          /* 點綴色：滿地紅 */
-    --crimson-hover: #a00d25;
-    --success: #0f6b4e;          /* 結帳確認：松柏綠 */
-    --success-hover: #0b523c;
-    --gold: #b8963e;             /* 禮儀細線：典雅金 */
-    --bg-page: #f5f6f8;          /* 背景底色：宣紙淡灰白 */
-    --bg-card: #ffffff;          /* 卡片底色：白日純白 */
-    --bg-sub: #f0f3fa;           /* 次要區塊：淡青天底 */
-    --text-main: #1b2230;        /* 主要文字：濃墨黑藍 */
-    --text-muted: #5a6475;       /* 次要文字：石板灰 */
-    --border-color: #d4dae4;     /* 邊框色：公文細框灰 */
-    --radius: 4px;               /* 端正方正的小圓角 */
+    --primary: #14532d;          /* 主色調：聖誕松針綠 */
+    --primary-hover: #0f3f22;
+    --accent-red: #b91c1c;       /* 節慶強調：冬青果實紅 */
+    --accent-red-hover: #991b1b;
+    --gold: #c99738;             /* 裝飾細線：香檳金 */
+    --bg-page: #faf6f0;          /* 背景底色：暖雪奶油白 */
+    --bg-card: #ffffff;          /* 卡片底色：純白雪片 */
+    --bg-sub: #f3f7f4;           /* 巢狀明細底色：淡松霧綠 */
+    --text-main: #24211e;        /* 主要文字：深胡桃木色 */
+    --text-muted: #6b6258;       /* 次要文字：肉桂灰棕 */
+    --border-color: #e5dac9;     /* 邊框色：暖金米邊 */
+    --radius: 10px;
 }
 
 * {
@@ -23,13 +21,24 @@
 }
 
 body {
-    font-family: "Noto Serif TC", "PMingLiU", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
     background-color: var(--bg-page);
-    /* 頁頂青天藍與滿地紅雙色橫帶 */
+    /* 頁頂拐杖糖斜紋飾條與淡雪點背景 */
     background-image:
-        linear-gradient(90deg, var(--primary) 0%, var(--primary) 34%, var(--crimson) 34%, var(--crimson) 100%);
-    background-size: 100% 8px;
-    background-repeat: no-repeat;
+        repeating-linear-gradient(
+            -45deg,
+            var(--accent-red) 0px,
+            var(--accent-red) 12px,
+            #ffffff 12px,
+            #ffffff 22px,
+            var(--primary) 22px,
+            var(--primary) 34px,
+            #ffffff 34px,
+            #ffffff 44px
+        ),
+        radial-gradient(rgba(201, 151, 56, 0.14) 1px, transparent 1px);
+    background-size: 100% 8px, 26px 26px;
+    background-repeat: no-repeat, repeat;
     color: var(--text-main);
     line-height: 1.65;
     max-width: 1080px;
@@ -42,33 +51,24 @@ body {
    ========================================= */
 h1 {
     font-size: 1.85rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    color: var(--primary);
+    font-weight: 800;
+    color: var(--accent-red);
     margin-bottom: 1.5rem;
     padding-bottom: 0.75rem;
-    border-bottom: 3px solid var(--crimson);
+    border-bottom: 2px dashed var(--gold);
     display: flex;
     align-items: center;
-    gap: 0.65rem;
+    gap: 0.5rem;
 }
 
-/* 十二道光芒白日圓徽 */
 h1::before {
-    content: "";
-    display: inline-block;
-    width: 1.6rem;
-    height: 1.6rem;
-    flex-shrink: 0;
-    background-repeat: no-repeat;
-    background-size: contain;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%23000095'/%3E%3Cpolygon fill='%23ffffff' points='50,8 56,28 71,14 66,34 86,29 72,44 92,50 72,56 86,71 66,66 71,86 56,72 50,92 44,72 29,86 34,66 14,71 28,56 8,50 28,44 14,29 34,34 29,14 44,28'/%3E%3Ccircle cx='50' cy='50' r='19' fill='%23000095'/%3E%3Ccircle cx='50' cy='50' r='16' fill='%23ffffff'/%3E%3C/svg%3E");
+    content: "🎄";
+    font-size: 1.5rem;
 }
 
 h2 {
     font-size: 1.25rem;
     font-weight: 700;
-    letter-spacing: 0.05em;
     color: var(--primary);
     margin-top: 2rem;
     margin-bottom: 1rem;
@@ -77,17 +77,15 @@ h2 {
 }
 
 h2::before {
-    content: "";
-    display: inline-block;
-    width: 5px;
-    height: 1.15em;
-    background: linear-gradient(180deg, var(--primary) 0%, var(--primary) 50%, var(--crimson) 50%, var(--crimson) 100%);
-    margin-right: 0.6rem;
+    content: "❄";
+    color: var(--gold);
+    font-size: 1.1rem;
+    margin-right: 0.5rem;
 }
 
 hr {
     border: 0;
-    border-top: 1px solid var(--gold);
+    border-top: 1px dashed var(--gold);
     margin: 2rem 0;
 }
 
@@ -101,9 +99,9 @@ body > p:nth-of-type(-n+4) {
     margin: 0.55rem 0;
     border-radius: var(--radius);
     border: 1px solid var(--border-color);
-    border-left: 4px solid var(--primary);
+    border-left: 4px solid var(--accent-red);
     font-weight: 600;
-    box-shadow: 0 1px 3px rgba(0, 0, 149, 0.05);
+    box-shadow: 0 2px 8px rgba(185, 28, 28, 0.05);
 }
 
 /* =========================================
@@ -111,23 +109,22 @@ body > p:nth-of-type(-n+4) {
    ========================================= */
 fieldset {
     background-color: var(--bg-card);
-    border: 1px solid var(--primary);
-    border-top: 3px solid var(--primary);
+    border: 1px solid var(--gold);
     border-radius: var(--radius);
-    padding: 1.5rem;
+    padding: 1.6rem;
     margin-bottom: 1.65rem;
-    box-shadow: 0 2px 8px rgba(0, 0, 149, 0.06);
+    box-shadow: 0 4px 14px rgba(20, 83, 45, 0.06);
 }
 
 legend {
     font-weight: 700;
     font-size: 1rem;
-    letter-spacing: 0.06em;
-    color: #ffffff;
-    padding: 0.2rem 0.95rem;
-    background-color: var(--primary);
-    border-bottom: 2px solid var(--crimson);
-    border-radius: 2px;
+    color: #fffdf7;
+    padding: 0.22rem 1rem;
+    background: linear-gradient(135deg, var(--accent-red) 0%, #dc2626 100%);
+    border: 1px solid var(--gold);
+    border-radius: 999px;
+    box-shadow: 0 2px 6px rgba(185, 28, 28, 0.22);
 }
 
 /* =========================================
@@ -140,9 +137,8 @@ table {
     background-color: var(--bg-card);
     border-radius: var(--radius);
     overflow: hidden;
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+    box-shadow: 0 2px 10px rgba(36, 33, 30, 0.05);
     margin-bottom: 1rem;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
 }
 
 thead {
@@ -159,9 +155,9 @@ th, td {
 
 thead th {
     font-weight: 600;
-    color: #ffffff;
-    letter-spacing: 0.06em;
+    color: #fef9ec;
     font-size: 0.88rem;
+    letter-spacing: 0.04em;
 }
 
 /* 列表頁的主訂單資料列 */
@@ -172,24 +168,24 @@ tbody > tr:first-child th {
 }
 
 tbody tr:hover {
-    background-color: #f6f8fc;
+    background-color: #fdfaf3;
 }
 
 /* 巢狀明細子表格設計 */
 td[colspan="6"] {
     background-color: var(--bg-sub) !important;
-    padding: 0.8rem 1.5rem 1.25rem 2.5rem !important;
-    border-left: 3px solid var(--crimson) !important;
+    padding: 0.85rem 1.5rem 1.25rem 2.5rem !important;
+    border-left: 3px solid var(--gold) !important;
 }
 
 td[colspan="6"] table {
     box-shadow: none;
-    border: 1px solid #b9c5e0 !important;
+    border: 1px solid #cbd9cf !important;
     margin-bottom: 0;
 }
 
 td[colspan="6"] thead {
-    background-color: #e4eaf6 !important;
+    background-color: #e4ede6 !important;
 }
 
 td[colspan="6"] thead th {
@@ -198,7 +194,7 @@ td[colspan="6"] thead th {
 
 td[colspan="6"] th,
 td[colspan="6"] td {
-    padding: 0.5rem 0.75rem !important;
+    padding: 0.55rem 0.8rem !important;
     font-size: 0.875rem;
 }
 
@@ -207,18 +203,18 @@ td[colspan="6"] td {
    ========================================= */
 input[type="number"] {
     padding: 0.45rem 0.65rem;
-    border: 1px solid #aeb8ca;
-    border-radius: var(--radius);
+    border: 1px solid #d6c7b2;
+    border-radius: 8px;
     font-size: 0.95rem;
     color: var(--text-main);
-    background-color: #ffffff;
+    background-color: #fffdf9;
     transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 input[type="number"]:focus {
     outline: none;
     border-color: var(--primary);
-    box-shadow: 0 0 0 3px rgba(0, 0, 149, 0.14);
+    box-shadow: 0 0 0 3px rgba(20, 83, 45, 0.16);
 }
 
 /* 表格內修改數量的輸入框寬度微調 */
@@ -233,53 +229,51 @@ a[href] {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 0.5rem 1.05rem;
+    padding: 0.5rem 1.1rem;
     font-size: 0.9rem;
     font-weight: 600;
-    letter-spacing: 0.04em;
-    border-radius: var(--radius);
+    border-radius: 999px;
     border: 1px solid transparent;
     cursor: pointer;
     text-decoration: none;
-    transition: background-color 0.2s, color 0.2s, transform 0.1s;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.1s;
 }
 
 button[type="submit"]:active,
 a[href]:active {
-    transform: scale(0.98);
+    transform: scale(0.97);
 }
 
-/* 預設主要按鈕（青天藍） */
+/* 預設主要按鈕（松針綠） */
 button[type="submit"] {
     background-color: var(--primary);
-    color: #ffffff;
+    color: #fffdf7;
 }
 
 button[type="submit"]:hover {
     background-color: var(--primary-hover);
 }
 
-/* 刪除按鈕（滿地紅） */
+/* 刪除按鈕（冬青果實紅） */
 form:has(input[value="DELETE"]) button[type="submit"] {
-    background-color: #fdf2f4;
-    color: var(--crimson);
-    border-color: #f3c1ca;
-    padding: 0.35rem 0.8rem;
+    background-color: #fee2e2;
+    color: var(--accent-red);
+    border-color: #fca5a5;
+    padding: 0.35rem 0.85rem;
     font-size: 0.85rem;
 }
 
 form:has(input[value="DELETE"]) button[type="submit"]:hover {
-    background-color: var(--crimson);
-    border-color: var(--crimson);
+    background-color: var(--accent-red);
+    border-color: var(--accent-red);
     color: #ffffff;
 }
 
-/* 結帳按鈕（自動偵測 checkout 表單） */
+/* 結帳按鈕（禮物盒紅金卡片） */
 form[action*="checkout"] {
-    background-color: #ffffff;
-    border: 1px solid var(--primary);
-    border-left: 5px solid var(--crimson);
+    background: linear-gradient(135deg, #fffdf7 0%, #fef2f2 100%);
+    border: 1px solid var(--gold);
+    border-left: 5px solid var(--accent-red);
     padding: 1.25rem 1.5rem;
     border-radius: var(--radius);
     display: flex;
@@ -287,48 +281,48 @@ form[action*="checkout"] {
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 1rem;
-    box-shadow: 0 2px 6px rgba(0, 0, 149, 0.06);
+    box-shadow: 0 3px 12px rgba(201, 151, 56, 0.14);
 }
 
 form[action*="checkout"] span {
     font-size: 1.35rem;
-    font-weight: 700;
-    color: var(--crimson);
+    font-weight: 800;
+    color: var(--accent-red);
 }
 
 form[action*="checkout"] button[type="submit"] {
-    background-color: var(--crimson);
+    background: linear-gradient(135deg, var(--accent-red) 0%, #dc2626 100%);
+    border-color: var(--gold);
     font-size: 1rem;
     padding: 0.65rem 1.6rem;
 }
 
 form[action*="checkout"] button[type="submit"]:hover {
-    background-color: var(--crimson-hover);
+    background: linear-gradient(135deg, var(--accent-red-hover) 0%, var(--accent-red) 100%);
 }
 
 /* 編輯與返回連結按鈕化 */
 table a[href] {
-    background-color: #eef1fa;
-    color: var(--primary);
-    border-color: #c7d1eb;
-    padding: 0.35rem 0.85rem;
+    background-color: #fef6e4;
+    color: #8c6219;
+    border-color: #e6c989;
+    padding: 0.35rem 0.9rem;
     font-size: 0.85rem;
 }
 
 table a[href]:hover {
-    background-color: var(--primary);
-    border-color: var(--primary);
+    background-color: var(--gold);
+    border-color: var(--gold);
     color: #ffffff;
 }
 
 body > a[href] {
-    background-color: #ffffff;
-    color: var(--primary);
-    border-color: var(--primary);
+    background-color: #efe7d8;
+    color: var(--text-main);
+    border-color: var(--border-color);
     margin-top: 1rem;
 }
 
 body > a[href]:hover {
-    background-color: var(--primary);
-    color: #ffffff;
+    background-color: #e2d5bf;
 }
