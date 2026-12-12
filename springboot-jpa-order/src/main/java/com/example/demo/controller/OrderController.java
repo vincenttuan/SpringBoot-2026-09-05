@@ -41,6 +41,7 @@ public class OrderController {
 	// 清單 | GET | /orders
 	@GetMapping
 	public String list(Model model) {
+		// 將資料送給前端
 		model.addAttribute("orders", orderService.findAll());
 		return "list";
 	}
@@ -51,9 +52,8 @@ public class OrderController {
 		
 		OrderDto orderDto = orderService.findById(orderId);
 		
-		
+		// 將資料送給前端
 		model.addAttribute("order", orderDto);
-		
 		return "detail";
 	}
 	
