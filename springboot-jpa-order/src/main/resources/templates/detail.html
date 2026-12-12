@@ -78,5 +78,12 @@
 			人員編號：<input id="staffId" name="staffId" type="number" /><p />
 			<button type="submit">加入人員</button>
 		</form>
+		
+		<hr />
+		<form method="post" th:action="@{/orders/{orderId}/checkout}">
+			結帳金額: <span th:text="${order.total}"></span><p />
+			<button type="submit">結帳並開立發票</button>
+		</form>
+		
 	</body>
 </html>
