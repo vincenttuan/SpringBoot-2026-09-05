@@ -10,12 +10,14 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.example.demo.dto.OrderDto;
 import com.example.demo.form.OrderItemForm;
+import com.example.demo.form.StaffForm;
 import com.example.demo.model.Order;
 import com.example.demo.model.OrderItem;
 import com.example.demo.model.Product;
 import com.example.demo.model.Staff;
 import com.example.demo.repository.OrderRepository;
 import com.example.demo.repository.ProductRepository;
+import com.example.demo.repository.StaffRepository;
 
 /**
  * 訂單核心業務邏輯服務類別。
@@ -31,6 +33,9 @@ public class OrderService {
 
 	@Autowired
 	private ProductRepository productRepository;
+	
+	@Autowired
+	private StaffRepository staffRepository;
 
 	// 查詢所有訂單
 	public List<OrderDto> findAll() {
@@ -55,7 +60,24 @@ public class OrderService {
 		
 	}
 	
+	// 加入處理人員
+	public void addStaff(Integer orderId, StaffForm staffForm) {
+		// 1.取得訂單
+		Order order = getOrder(orderId);
+		
+		// 2.取得人員
+		Staff staff = getStaff(staffForm.getStaffId());
+		
+		// 3.加入人員
+		order.addStaff(staff);
+	}
+	
 	// -- 共用方法 -----------------------------
+	// 取得處理人員
+	private Staff getStaff(Integer staffId) {
+		return staffRepository.findById(staffId).orElseThrow(() -> new NoSuchElementException("查無處理人員"));
+	}
+	
 	// 建立明細
 	private OrderItem buildItem(OrderItemForm orderItemForm) {
 		// 取得商品
