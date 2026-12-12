@@ -61,6 +61,15 @@ public class OrderController {
 		return "detail";
 	}
 	
+	// 建立空訂單 | POST | /orders
+	@PostMapping
+	public String create() {
+		Integer orderId = orderService.create();
+		
+		// 建立成功, 返回到 detail.html 頁面
+		return "redirect:/orders/" + orderId;
+	}
+	
 	// 加入明細 | POST | /orders/{orderId}/items
 	@PostMapping("/{orderId}/items")
 	public String addItem(@PathVariable Integer orderId, OrderItemForm orderItemForm) {
