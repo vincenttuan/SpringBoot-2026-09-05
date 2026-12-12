@@ -111,6 +111,16 @@ public class OrderController {
 		return "redirect:/orders/" + orderId;
 	}
 	
+	// 解除指派 | DELETE | /orders/{orderId}/staffs/{staffId}/delete
+	@DeleteMapping("/orders/{orderId}/staffs/{staffId}/delete")
+	public String removeStaff(@PathVariable Integer orderId, @PathVariable Integer staffId) {
+		// 解除指派
+		orderService.removeStaff(orderId, staffId);
+		
+		// 解除成功, 返回到 detail.html 頁面	
+		return "redirect:/orders/" + orderId;
+	}
+	
 }
 
 
