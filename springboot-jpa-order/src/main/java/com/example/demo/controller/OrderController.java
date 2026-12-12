@@ -5,9 +5,12 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import com.example.demo.dto.OrderDto;
+import com.example.demo.form.OrderItemForm;
 import com.example.demo.service.OrderService;
 
 /**
@@ -56,6 +59,14 @@ public class OrderController {
 		model.addAttribute("order", orderDto);
 		return "detail";
 	}
+	
+	// 加入明細 | POST | /orders/{orderId}/items
+	@PostMapping("/{orderId}/items")
+	public String addItem(@PathVariable Integer orderId, OrderItemForm orderItemForm) {
+		
+		return "";
+	}
+	
 	
 }
 
