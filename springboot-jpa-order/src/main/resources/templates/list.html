@@ -9,9 +9,11 @@
 		
 		<fieldset>
 			<legend>訂單列表</legend>
-			 
-			<p th:text="${orders}" />
 			
+			<!--  
+			<p th:text="${orders}" />
+			-->
+			 
 			<table th:unless="${#lists.isEmpty(orders)}" 
 				   border="1"
 				   cellpadding="10"
