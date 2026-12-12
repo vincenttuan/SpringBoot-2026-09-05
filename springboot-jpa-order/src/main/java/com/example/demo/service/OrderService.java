@@ -117,7 +117,8 @@ public class OrderService {
 		// 2.取得訂單細目
 		OrderItem item = getItem(itemId);
 		
-		
+		// 3.移除訂單項目
+		order.removeItem(item);
 	}
 	
 	// -- 共用方法 -----------------------------
