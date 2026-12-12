@@ -51,6 +51,9 @@ public class OrderController {
 		
 		OrderDto orderDto = orderService.findById(orderId);
 		
+		
+		model.addAttribute("order", orderDto);
+		
 		return "detail";
 	}
 	
