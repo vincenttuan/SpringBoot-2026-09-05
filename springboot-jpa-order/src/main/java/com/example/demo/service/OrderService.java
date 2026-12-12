@@ -1,5 +1,6 @@
 package com.example.demo.service;
 
+import com.example.demo.controller.OrderController;
 import java.util.List;
 import java.util.NoSuchElementException;
 
@@ -8,10 +9,13 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.example.demo.dto.OrderDto;
+import com.example.demo.form.OrderItemForm;
 import com.example.demo.model.Order;
 import com.example.demo.model.OrderItem;
+import com.example.demo.model.Product;
 import com.example.demo.model.Staff;
 import com.example.demo.repository.OrderRepository;
+import com.example.demo.repository.ProductRepository;
 
 /**
  * 訂單核心業務邏輯服務類別。
@@ -24,7 +28,10 @@ public class OrderService {
 	
 	@Autowired
 	private OrderRepository orderRepository;
-	
+
+	@Autowired
+	private ProductRepository productRepository;
+
 	// 查詢所有訂單
 	public List<OrderDto> findAll() {
 		return orderRepository.findAll().stream().map(this::toOrderDto).toList();
@@ -35,7 +42,32 @@ public class OrderService {
 		return toOrderDto(getOrder(orderId));
 	}
 	
+	// 加入明細
+	public void addItem(Integer orderId, OrderItemForm orderItemForm) {
+		// 1.取得訂單
+		Order order = getOrder(orderId);
+		
+		// 2.取得商品
+		Product product = getProduct(orderItemForm.getProductId());
+		
+		// 3.建立 orderItem
+		OrderItem orderItem = new OrderItem();
+		orderItem.setOrder(order); // 設定訂單
+		orderItem.setProduct(product); // 設定商品
+		orderItem.setUnitPrice(product.getPrice()); // 設定商品單價
+		orderItem.setQuantity(orderItemForm.getQuantity()); // 設定數量
+		
+		// 4.將 orderItem 放入到 order 中
+		order.addItem(orderItem);
+		
+	}
+	
 	// -- 共用方法 -----------------------------
+	// 查找商品
+	private Product getProduct(Integer productId) {
+		return productRepository.findById(productId).orElseThrow(() -> new NoSuchElementException("查無商品"));
+	}
+	
 	// 查找訂單
 	private Order getOrder(Integer orderId) {
 		return orderRepository.findById(orderId).orElseThrow(() -> new NoSuchElementException("查無訂單"));
