@@ -112,7 +112,7 @@ public class OrderController {
 	}
 	
 	// 解除指派 | DELETE | /orders/{orderId}/staffs/{staffId}/delete
-	@DeleteMapping("/orders/{orderId}/staffs/{staffId}/delete")
+	@DeleteMapping("/{orderId}/staffs/{staffId}/delete")
 	public String removeStaff(@PathVariable Integer orderId, @PathVariable Integer staffId) {
 		// 解除指派
 		orderService.removeStaff(orderId, staffId);
