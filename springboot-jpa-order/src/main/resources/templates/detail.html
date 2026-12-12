@@ -44,7 +44,22 @@
 		<hr />
 		<h2>處理人員</h2>
 		<p th:text="${order.staffs}"></p>
-		
+		<table border="1">
+			<thead>
+				<tr>
+					<th>員編</th>
+					<th>姓名</th>
+					<th>操作</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr th:each="staff : ${order.staffs}">
+					<td th:text="${staff.id}"></td>
+					<td th:text="${staff.name}"></td>
+					<td></td>
+				</tr>
+			</tbody>
+		</table>
 		
 	</body>
 </html>
