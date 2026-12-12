@@ -38,7 +38,8 @@
 					<td th:text="${item.unitPrice}"></td>
 					<td>
 						<!-- 修改數量 -->
-						<form>
+						<form method="post" 
+							  th:action="@{/orders/{orderId}/items/{itemId}/update(orderId=${order.id}, itemId=${item.id})}">
 							<input type="number"
 								   style="width: 3em"
 								   name="quantity"
