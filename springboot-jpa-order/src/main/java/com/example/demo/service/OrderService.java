@@ -47,22 +47,29 @@ public class OrderService {
 		// 1.取得訂單
 		Order order = getOrder(orderId);
 		
-		// 2.取得商品
-		Product product = getProduct(orderItemForm.getProductId());
+		// 2.建立 orderItem
+		OrderItem orderItem = buildItem(orderItemForm);
 		
-		// 3.建立 orderItem
-		OrderItem orderItem = new OrderItem();
-		orderItem.setOrder(order); // 設定訂單
-		orderItem.setProduct(product); // 設定商品
-		orderItem.setUnitPrice(product.getPrice()); // 設定商品單價
-		orderItem.setQuantity(orderItemForm.getQuantity()); // 設定數量
-		
-		// 4.將 orderItem 放入到 order 中
+		// 3.將 orderItem 放入到 order 中
 		order.addItem(orderItem);
 		
 	}
 	
 	// -- 共用方法 -----------------------------
+	// 建立明細
+	private OrderItem buildItem(OrderItemForm orderItemForm) {
+		// 取得商品
+		Product product = getProduct(orderItemForm.getProductId());
+		
+		// 建立 orderItem
+		OrderItem orderItem = new OrderItem();
+		orderItem.setProduct(product); // 設定商品
+		orderItem.setUnitPrice(product.getPrice()); // 設定商品單價
+		orderItem.setQuantity(orderItemForm.getQuantity()); // 設定數量
+		
+		return orderItem;
+	}
+	
 	// 查找商品
 	private Product getProduct(Integer productId) {
 		return productRepository.findById(productId).orElseThrow(() -> new NoSuchElementException("查無商品"));
