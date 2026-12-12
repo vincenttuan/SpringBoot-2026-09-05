@@ -90,6 +90,17 @@ public class OrderController {
 		return "redirect:/orders/" + orderId;
 	}
 	
+	// 結帳 | POST | /orders/{orderId}/checkout
+	@PostMapping("/{orderId}/checkout")
+	public String checkout(@PathVariable Integer orderId) {
+		// 結帳
+		orderService.checkout(orderId);
+		
+		// 建立成功, 返回到 list.html 頁面
+		return "redirect:/orders";
+	}
+	
+	
 }
 
 
