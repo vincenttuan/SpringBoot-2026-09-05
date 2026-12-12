@@ -18,6 +18,7 @@ import com.example.demo.model.OrderStatus;
 import com.example.demo.model.Product;
 import com.example.demo.model.Staff;
 import com.example.demo.repository.InvoiceRepository;
+import com.example.demo.repository.OrderItemRepository;
 import com.example.demo.repository.OrderRepository;
 import com.example.demo.repository.ProductRepository;
 import com.example.demo.repository.StaffRepository;
@@ -42,6 +43,9 @@ public class OrderService {
 
 	@Autowired
 	private InvoiceRepository invoiceRepository;
+	
+	@Autowired
+	private OrderItemRepository orderItemRepository;
 
 	// 查詢所有訂單
 	public List<OrderDto> findAll() {
@@ -105,7 +109,23 @@ public class OrderService {
 		invoiceRepository.save(invoice);
 	}
 	
+	// 刪除明細
+	public void removeItem(Integer orderId, Integer itemId) {
+		// 1.取得訂單
+		Order order = getOrder(orderId);
+		
+		// 2.取得訂單細目
+		OrderItem item = getItem(itemId);
+		
+		
+	}
+	
 	// -- 共用方法 -----------------------------
+	// 取得訂單細目
+	private OrderItem getItem(Integer itemId) {
+		return orderItemRepository.findById(itemId).orElseThrow(() -> new NoSuchElementException("查無訂單明細"));
+	}
+	
 	// 取得處理人員
 	private Staff getStaff(Integer staffId) {
 		return staffRepository.findById(staffId).orElseThrow(() -> new NoSuchElementException("查無處理人員"));
