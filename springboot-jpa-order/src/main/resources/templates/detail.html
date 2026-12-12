@@ -80,7 +80,7 @@
 		</form>
 		
 		<hr />
-		<form method="post" th:action="@{/orders/{orderId}/checkout}">
+		<form method="post" th:action="@{/orders/{orderId}/checkout(orderId=${order.id})}">
 			結帳金額: <span th:text="${order.total}"></span><p />
 			<button type="submit">結帳並開立發票</button>
 		</form>
