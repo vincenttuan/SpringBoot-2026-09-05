@@ -74,7 +74,13 @@
 				<tr th:each="staff : ${order.staffs}">
 					<td th:text="${staff.id}"></td>
 					<td th:text="${staff.name}"></td>
-					<td></td>
+					<td>
+						<form method="post" 
+							  th:action="@{/orders/{orderId}/staffs/{staffId}/delete(orderId=${order.id}, staffId=${staff.id})}">
+							<input type="hidden" name="_method" value="DELETE">
+							<button type="submit">刪除</button>
+						</form>
+					</td>
 				</tr>
 			</tbody>
 		</table>
