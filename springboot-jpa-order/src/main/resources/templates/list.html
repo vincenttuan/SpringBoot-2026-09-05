@@ -42,7 +42,9 @@
 								  th:text="${staff.name} + '、'">
 							</span>
 						</th>
-						<th></th>
+						<th>
+							<a th:href="@{/orders/{id}(id=${order.id})}">編輯項目</a>
+						</th>
 					</tr>
 					
 					<!-- 2.訂單商品細目 (有明細才顯示) -->
