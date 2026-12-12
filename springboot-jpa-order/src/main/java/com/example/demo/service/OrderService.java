@@ -1,6 +1,7 @@
 package com.example.demo.service;
 
 import java.util.List;
+import java.util.NoSuchElementException;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -29,7 +30,17 @@ public class OrderService {
 		return orderRepository.findAll().stream().map(this::toOrderDto).toList();
 	}
 	
+	// 查詢單筆訂單資料
+	public OrderDto findById(Integer orderId) {
+		return toOrderDto(getOrder(orderId));
+	}
+	
 	// -- 共用方法 -----------------------------
+	// 查找訂單
+	private Order getOrder(Integer orderId) {
+		return orderRepository.findById(orderId).orElseThrow(() -> new NoSuchElementException("查無訂單"));
+	}
+	
 	// 將 OrderItem 轉 OrderDto.ItemDto
 	private OrderDto.ItemDto toItemDto(OrderItem item) {
 		Long subTotal = (long)item.getUnitPrice() * item.getQuantity();

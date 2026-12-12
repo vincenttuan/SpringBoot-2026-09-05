@@ -4,8 +4,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 
+import com.example.demo.dto.OrderDto;
 import com.example.demo.service.OrderService;
 
 /**
@@ -36,11 +38,20 @@ public class OrderController {
 	@Autowired
 	private OrderService orderService;
 	
-	// 訂單列表
+	// 清單 | GET | /orders
 	@GetMapping
 	public String list(Model model) {
 		model.addAttribute("orders", orderService.findAll());
 		return "list";
+	}
+	
+	// 詳細 | GET | /orders/{orderId}
+	@GetMapping("/{orderId}")
+	public String orderDetail(@PathVariable Integer orderId, Model model) {
+		
+		OrderDto orderDto = orderService.findById(orderId);
+		
+		return "detail";
 	}
 	
 }
