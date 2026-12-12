@@ -63,8 +63,11 @@ public class OrderController {
 	// 加入明細 | POST | /orders/{orderId}/items
 	@PostMapping("/{orderId}/items")
 	public String addItem(@PathVariable Integer orderId, OrderItemForm orderItemForm) {
+		// 加入明細
+		orderService.addItem(orderId, orderItemForm);
 		
-		return "";
+		// 建立成功, 返回到 detail.html 頁面
+		return "redirect:/orders/" + orderId;
 	}
 	
 	
