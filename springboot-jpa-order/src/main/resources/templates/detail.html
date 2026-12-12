@@ -36,7 +36,15 @@
 					<td th:text="${item.id}"></td>
 					<td th:text="${item.productName}"></td>
 					<td th:text="${item.unitPrice}"></td>
-					<td th:text="${item.quantity}"></td>
+					<td>
+						<!-- 修改數量 -->
+						<form>
+							<input type="number"
+								   style="width: 3em"
+								   name="quantity"
+								   th:value="${item.quantity}" />
+						</form>
+					</td>
 					<td th:text="${item.subTotal}"></td>
 					<td>
 						<form method="post" 
