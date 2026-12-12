@@ -60,6 +60,13 @@ public class OrderService {
 		
 	}
 	
+	// 建立訂單
+	public Integer create() {
+		Order order = new Order(); // 新的空訂單(未進資料庫), 無 id
+		Order savedOrder = orderRepository.save(order); // 存入資料庫並得到已經在資料庫儲存好的訂單, 有 id
+		return savedOrder.getId();
+	}
+	
 	// 加入處理人員
 	public void addStaff(Integer orderId, StaffForm staffForm) {
 		// 1.取得訂單
