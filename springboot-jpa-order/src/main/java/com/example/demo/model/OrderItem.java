@@ -1,6 +1,6 @@
 package com.example.demo.model;
 
-import java.beans.Transient;
+import org.springframework.data.annotation.Transient;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
