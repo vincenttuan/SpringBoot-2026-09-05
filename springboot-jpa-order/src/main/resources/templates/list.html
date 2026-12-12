@@ -6,6 +6,12 @@
 	</head>
 	<body>
 		<h1>訂單清單</h1>
+		<fieldset>
+			<legend>訂單新增</legend>
+			<form method="post" th:action="@{/orders}">
+				<button type="submit">新增訂單</button>
+			</form>
+		</fieldset>	
 		
 		<fieldset>
 			<legend>訂單列表</legend>
