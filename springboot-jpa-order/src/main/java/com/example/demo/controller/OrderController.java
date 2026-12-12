@@ -5,6 +5,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -12,6 +13,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 import com.example.demo.dto.OrderDto;
 import com.example.demo.form.OrderItemForm;
+import com.example.demo.form.QuantityForm;
 import com.example.demo.form.StaffForm;
 import com.example.demo.service.OrderService;
 
@@ -121,6 +123,15 @@ public class OrderController {
 		return "redirect:/orders/" + orderId;
 	}
 	
+	// 修改數量 | PATCH | /orders/{orderId}/items/{itemId}/update
+	@PatchMapping("/{orderId}/items/{itemId}/update")
+	public String updateQty(@PathVariable Integer orderId, @PathVariable Integer itemId, QuantityForm quantityForm) {
+		// 修改數量
+		orderService.updateQuantity(orderId, itemId, quantityForm);
+		
+		// 修改數量成功, 返回到 detail.html 頁面	
+		return "redirect:/orders/" + orderId;
+	}
 }
 
 
