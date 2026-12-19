@@ -1,5 +1,7 @@
 package com.example.demo.controller;
 
+import java.security.Principal;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -65,9 +67,13 @@ public class OrderController {
 	}
 	
 	// 建立空訂單 | POST | /orders
+	// Principal 是 Java 標準安全介面, 代表已經通過登入驗證的使用者身分
 	@PostMapping
-	public String create() {
-		Integer orderId = orderService.create();
+	public String create(Principal principal) {
+		
+		String username = principal.getName(); // 從 principal 物件中拿到 使用者帳號
+		
+		Integer orderId = orderService.create(username);
 		
 		// 建立成功, 返回到 detail.html 頁面
 		return "redirect:/orders/" + orderId;
