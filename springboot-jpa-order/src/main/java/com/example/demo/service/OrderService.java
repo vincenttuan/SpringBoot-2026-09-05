@@ -249,6 +249,7 @@ public class OrderService {
 				order.getStatus(),
 				total,
 				invoiceNo,
+				order.getUser() == null ? null : order.getUser().getUsername(), 
 				items,
 				staffs
 		);
