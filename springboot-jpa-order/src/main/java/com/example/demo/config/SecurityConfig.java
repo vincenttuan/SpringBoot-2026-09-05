@@ -32,7 +32,7 @@ public class SecurityConfig {
 										.anyRequest().authenticated());
 		
 		// 3.登入成功後要跑到的頁面 (true 表示強制)
-		http.formLogin(form -> form.defaultSuccessUrl("/orders").permitAll());
+		http.formLogin(form -> form.defaultSuccessUrl("/orders", true).permitAll());
 		
 		// 4.登出位置
 		http.logout(logout -> logout.logoutSuccessUrl("/login?logout").permitAll());
