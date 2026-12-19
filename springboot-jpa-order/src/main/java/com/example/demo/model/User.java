@@ -1,7 +1,5 @@
 package com.example.demo.model;
 
-import java.lang.invoke.ClassSpecializer.Factory;
-
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
