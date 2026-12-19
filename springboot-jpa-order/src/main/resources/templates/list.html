@@ -28,6 +28,7 @@
 				<thead style="background-color: #f5f5f5;">
 					<tr>
 						<th>訂單編號</th>
+						<th>訂單擁有者</th>
 						<th>訂單狀態</th>
 						<th>總金額</th>
 						<th>發票號碼</th>
@@ -40,6 +41,7 @@
 					<!-- 逐筆取出 orders, 每一筆叫做 order -->
 					<tr>
 						<th th:text="${order.id}"></th>
+						<th th:text="${order.ownerUsername}"></th>
 						<th th:text="${order.status}"></th>
 						<th th:text="${order.total}"></th>
 						<th th:text="${order.invoiceNo}"></th>
