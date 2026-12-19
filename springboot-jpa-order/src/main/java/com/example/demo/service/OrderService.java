@@ -4,6 +4,8 @@ import java.util.List;
 import java.util.NoSuchElementException;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -52,9 +54,23 @@ public class OrderService {
 	@Autowired
 	private UserRepository userRepository;
 	
+	// 取得授權物件(包含:帳戶資料與ROLE角色)
+	private Authentication getCurrentAuthentication() {
+		return SecurityContextHolder.getContext().getAuthentication();
+	}
+	
+	// 判斷是否是 ADMIN 的角色
+	private boolean isAdmin(Authentication authentication) {
+		return authentication.getAuthorities()
+							 .stream()
+							 .anyMatch(auth -> "ROLE_ADMIN".equals(auth.getAuthority()));
+	}
+	
 	// 查詢所有訂單
 	public List<OrderDto> findAll() {
+		
 		return orderRepository.findAll().stream().map(this::toOrderDto).toList();
+		
 	}
 	
 	// 查詢單筆訂單資料
