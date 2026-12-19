@@ -24,10 +24,12 @@ public class SecurityConfig {
 	public SecurityFilterChain securityFilterChain(HttpSecurity http) {
 		// 條件
 		// 1.設定不需要驗證的路徑, "/" 表示首頁
-		http.authorizeHttpRequests(auth -> auth.requestMatchers("/").authenticated());
-
 		// 2.其他任何請求都要驗證
-		http.authorizeHttpRequests(auth -> auth.anyRequest().authenticated());
+		http.authorizeHttpRequests(auth -> auth
+										// 設定不需要驗證的路徑, "/" 表示首頁
+										.requestMatchers("/").permitAll()
+										// 其他任何請求都要驗證
+										.anyRequest().authenticated());
 		
 		// 3.登入成功後要跑到的頁面 (true 表示強制)
 		http.formLogin(form -> form.defaultSuccessUrl("/orders").permitAll());
