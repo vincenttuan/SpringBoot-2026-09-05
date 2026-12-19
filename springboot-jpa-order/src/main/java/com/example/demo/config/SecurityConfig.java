@@ -7,21 +7,35 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 
-@Configuration
+@Configuration // 告訴 Spring 說這是一張系統設定清單
 public class SecurityConfig {
 	
 	// 提供 SpringSecurity 來使用的密碼編碼器
+	// 加入 @Bean 的原因是把該方法回傳的物件交給 Spring 來管理, 好讓 SpringSecurity 能找到此物件而不用 new
+	// 本方法會產生加密物件給 SpringSecurity 取用
 	@Bean
 	public PasswordEncoder passwordEncoder() {
 		return new BCryptPasswordEncoder();
 	}
 	
 	// 讓 SpringSecurity 知道請求的存取, 登入, 登出的規則
+	// 本方法會產生 SecurityFilterChain 這套過濾器鏈給 SpringSecurity 取用
 	@Bean
 	public SecurityFilterChain securityFilterChain(HttpSecurity http) {
+		// 條件
+		// 1.設定不需要驗證的路徑, "/" 表示首頁
+		http.authorizeHttpRequests(auth -> auth.requestMatchers("/").authenticated());
+
+		// 2.其他任何請求都要驗證
+		http.authorizeHttpRequests(auth -> auth.anyRequest().authenticated());
 		
+		// 3.登入成功後要跑到的頁面 (true 表示強制)
+		http.formLogin(form -> form.defaultSuccessUrl("/orders").permitAll());
 		
-		return null;
+		// 4.登出位置
+		http.logout(logout -> logout.logoutSuccessUrl("/login?logout").permitAll());
+		
+		return http.build();
 	}
 	
 }
