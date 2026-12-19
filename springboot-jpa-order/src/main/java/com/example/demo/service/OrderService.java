@@ -68,8 +68,21 @@ public class OrderService {
 	
 	// 查詢所有訂單
 	public List<OrderDto> findAll() {
-		
-		return orderRepository.findAll().stream().map(this::toOrderDto).toList();
+		// 取得登入的授權資料
+		Authentication authentication = getCurrentAuthentication();
+		// 判斷角色
+		if(isAdmin(authentication)) {
+			// "ADMIN" 角色
+			return orderRepository.findAll()
+								  .stream()
+								  .map(this::toOrderDto)
+								  .toList();
+		}
+		// "USER" 角色
+		return orderRepository.findAllByUsernameWithItems(authentication.getName())
+							  .stream()
+							  .map(this::toOrderDto)
+							  .toList();
 		
 	}
 	
