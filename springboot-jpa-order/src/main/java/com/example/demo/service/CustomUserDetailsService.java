@@ -22,6 +22,9 @@ public class CustomUserDetailsService implements UserDetailsService {
 		User user = userRepository.findByUsername(username).orElseThrow(() -> new IllegalStateException("查無帳號"));
 		
 		// 2. 轉成 UserDetail 的 User 就是 UserDetails
+		// 補充: .roles("ADMIN") 會產生 ROLE_ADMIN 
+		//      .roles("USER") 會產生 ROLE_USER
+		//      所以資料庫只要存 "ADMIN" 或 "USER" 即可
 		UserDetails userDetails = org.springframework.security.core.userdetails.User
 				.withUsername(user.getUsername()) // 設定帳號
 				.password(user.getPassword()) // 設定密碼
