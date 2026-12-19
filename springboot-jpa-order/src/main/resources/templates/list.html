@@ -6,7 +6,7 @@
 		<link rel="stylesheet" th:href="@{/css/orders.css}">
 	</head>
 	<body>
-		<h1>訂單清單</h1>
+		<h1>訂單清單 (登入帳號: <span th:text="${username}"></span>)</h1>
 		<fieldset>
 			<legend>訂單新增</legend>
 			<form method="post" th:action="@{/orders}">
