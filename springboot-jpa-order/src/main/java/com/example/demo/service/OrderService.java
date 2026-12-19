@@ -1,5 +1,6 @@
 package com.example.demo.service;
 
+import java.nio.file.AccessDeniedException;
 import java.util.List;
 import java.util.NoSuchElementException;
 
@@ -213,7 +214,23 @@ public class OrderService {
 	
 	// 查找訂單
 	private Order getOrder(Integer orderId) {
-		return orderRepository.findById(orderId).orElseThrow(() -> new NoSuchElementException("查無訂單"));
+		// 判斷該筆訂單的使用者是否是登入者
+		Authentication authentication = getCurrentAuthentication();
+		Order order = orderRepository.findById(orderId).orElseThrow(() -> new NoSuchElementException("查無訂單"));
+		
+		// 管理員可以取得全部訂單
+		if(isAdmin(authentication)) {
+			return order;
+		}
+		
+		// 一般使用者
+		User owner = order.getUser(); // 訂單擁有者
+		
+		if(owner == null || !authentication.getName().equals(owner.getUsername())) {
+			throw new RuntimeException("你沒有權限存取此訂單");
+		}
+		
+		return order;
 	}
 	
 	// 將 OrderItem 轉 OrderDto.ItemDto
