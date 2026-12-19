@@ -48,9 +48,10 @@ public class OrderController {
 	
 	// 清單 | GET | /orders
 	@GetMapping
-	public String list(Model model) {
+	public String list(Principal principal, Model model) {
 		// 將資料送給前端
 		model.addAttribute("orders", orderService.findAll());
+		model.addAttribute("username", principal.getName());
 		return "list";
 	}
 	
