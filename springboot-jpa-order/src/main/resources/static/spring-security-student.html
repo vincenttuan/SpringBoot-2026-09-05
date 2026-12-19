@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-code-copy="disabled"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Spring Security 與 JPA 訂單系統的逐步教學：資料庫登入、關聯表、角色授權、Thymeleaf 與驗收。"><title>Spring Security 教學｜訂單權限・自訂登入・Captcha</title><style>
+:root{--ink:#19322e;--muted:#566962;--green:#17644f;--line:#dce5dd;--paper:#fffef9;--accent:#e9b44c}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;background:#f0f3ed;color:var(--ink);font:17px/1.8 system-ui,"Microsoft JhengHei",sans-serif}a{color:var(--green);text-underline-offset:4px}button,input{font:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:7px;background:white;color:var(--ink);padding:6px 12px}button:hover{background:#e8f2ed}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #c58a25;outline-offset:3px}input[type=checkbox]{width:19px;height:19px;accent-color:var(--green);vertical-align:middle}.layout{max-width:1510px;margin:auto;display:grid;grid-template-columns:245px minmax(0,1fr);gap:30px;padding:30px}.sidebar{position:sticky;top:24px;height:calc(100vh - 48px);overflow:auto;padding:12px 5px}.brand{font-weight:800;font-size:19px;letter-spacing:1px}.sidebar p{font-size:13px}.sidebar nav a{display:block;font-size:14px;text-decoration:none;padding:7px 10px;margin:3px 0;border-left:3px solid transparent;line-height:1.5}.sidebar nav a:hover,.sidebar nav a.active{border-color:var(--green);background:#dfebe2;border-radius:0 6px 6px 0}.sidebar nav a span{display:block;font-size:11px;font-weight:800;color:#677c70}.progress{height:6px;background:#d6e1d8;border-radius:6px;overflow:hidden;margin:10px 0}.progress span{display:block;height:100%;width:0;background:var(--green)}main{min-width:0}.hero{background:#163d33;color:#fffef5;padding:42px 46px;border-radius:18px;position:relative}.eyebrow{font-size:12px;letter-spacing:2px;color:#d2bc79;font-weight:800}.hero h1{font-size:clamp(30px,3.5vw,48px);line-height:1.25;margin:14px 0 18px;letter-spacing:-1px}.hero p{color:#d9e9df;max-width:750px}.tags{display:flex;gap:8px;flex-wrap:wrap}.tags span{font-size:12px;padding:3px 10px;border:1px solid #668477;border-radius:30px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;padding:18px 0}.lesson{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:32px 38px;margin-bottom:24px;scroll-margin-top:24px}.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.step{color:var(--green);font-size:13px;font-weight:800;letter-spacing:1px}.done-label{font-size:13px;color:var(--muted);white-space:nowrap}.lesson h2{font-size:27px;line-height:1.4;margin:10px 0}.lesson h3{font-size:19px;margin:24px 0 8px}.lead{font-size:18px;color:var(--muted);margin-top:8px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.card{background:#f0f5ef;border-radius:10px;padding:16px}.card h3{margin:0}.card p{margin-bottom:0}.teacher{border-left:4px solid var(--accent);background:#fff5d9;padding:15px 20px;margin:22px 0;border-radius:0 8px 8px 0}.teacher strong{font-size:13px;color:#775412;letter-spacing:1px}.teacher p{margin:5px 0}.verify{background:#eaf3ed;border:1px solid #c7dfcd;padding:15px 18px;border-radius:8px;margin:20px 0 0}.verify strong{color:var(--green);margin-right:8px}.path{font-size:13px;color:var(--muted);margin:24px 0 8px;overflow-wrap:anywhere}p code,li code,td code,.relation code{font:0.9em/1.7 Consolas,monospace;background:#e9eee8;padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}.codebox{border:1px solid #cbd9cf;border-radius:9px;overflow:hidden;margin:12px 0}summary{padding:13px 16px;cursor:pointer;font-size:14px;font-weight:700;background:#edf3ed}details[open] summary{border-bottom:1px solid #cbd9cf}.codebar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px;background:#e2ebe3;font-size:11px;color:var(--muted)}.copy{font-size:12px;flex-shrink:0}pre{margin:0;background:#152d28;color:#ecf6ee;padding:20px;overflow:auto;tab-size:4;font:13px/1.75 Consolas,"Microsoft JhengHei",monospace}pre code{font:inherit;white-space:pre}table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14px}th{text-align:left;color:var(--green);background:#eaf1e9}td,th{border-bottom:1px solid var(--line);padding:12px 13px;vertical-align:top}tbody tr:nth-child(even){background:#f8faf5}.flow{display:flex;align-items:stretch;gap:7px;margin:24px 0;flex-wrap:wrap}.flow div{background:#e9f1e9;border:1px solid #c8dbcc;border-radius:8px;padding:12px;flex:1;min-width:120px;font-size:14px;font-weight:700;text-align:center}.flow small{display:block;font-size:11px;font-weight:400}.flow b{align-self:center;color:var(--green)}.relation{display:flex;gap:15px;align-items:center;flex-wrap:wrap;background:#f0f5ef;padding:20px;border-radius:8px;font-size:13px}.relation code{font-size:14px;text-align:center}.muted{color:var(--muted);font-size:14px}footer{font-size:13px;color:var(--muted);padding:10px 0 35px}.status{font-size:13px;align-self:center;color:var(--green)}@media(min-width:1500px){pre{font-size:14px}}@media(max-width:1000px){.layout{grid-template-columns:190px minmax(0,1fr);padding:16px;gap:18px}.lesson{padding:25px}.hero{padding:30px}.sidebar nav a{font-size:12px}}@media(max-width:720px){.layout{display:block;padding:12px}.sidebar{position:static;height:auto;padding:12px}.sidebar nav{display:flex;overflow:auto;gap:8px;padding-bottom:8px}.sidebar nav a{min-width:155px;background:#e5ede4;border-radius:6px}.hero{padding:25px}.lesson{padding:22px 18px}.lesson h2{font-size:23px}.grid{grid-template-columns:1fr}.codebar span{display:none}table{font-size:12px}td,th{padding:8px}.flow b{display:none}.flow div{min-width:140px}}@media print{@page{size:A4;margin:16mm}html{scroll-behavior:auto}body{font:10pt/1.6 sans-serif;background:white;color:black}.layout{display:block;padding:0;max-width:none}.sidebar,.toolbar,.copy,.done-label,.codebar{display:none!important}.hero{background:white;color:#163d33;padding:0 0 16px;border-radius:0;border-bottom:3px solid #163d33}.hero h1{font-size:27pt}.hero p{color:#333}.tags span{color:#333}.lesson{border:0;padding:15px 0;margin:0;border-bottom:1px solid #bbb;break-before:auto}.lesson h2{font-size:19pt;break-after:avoid}.lead{font-size:11pt}h3,summary,.path{break-after:avoid}.teacher,.verify,table tr{break-inside:avoid}.codebox{overflow:visible}pre{background:#f4f4f4;color:#111;white-space:pre-wrap;overflow:visible;font:8pt/1.5 Consolas,monospace}pre code{white-space:pre-wrap;overflow-wrap:anywhere}summary{font-size:10pt}.path{font-size:9pt}.flow{font-size:10pt}a{color:inherit}footer{font-size:9pt}}
+
+.unit-nav-label{margin:20px 8px 9px!important;padding:9px 0;border-bottom:1px solid #b9cbbd;font-size:12px!important;font-weight:800;color:#3e6250}
+.unit-jump{display:inline-flex;align-items:center;padding:6px 12px;border:1px solid #b5cbbd;border-radius:7px;background:#dfede3;text-decoration:none;font-size:14px;font-weight:600}
+.unit-jump:hover{background:#cfe3d5}
+@media(max-width:720px){.unit-nav-label{min-width:150px;align-self:center;border:0;margin:0 8px!important}}
+
+/* 教師版允許圈選與複製；學生版在初次繪製時即限制程式碼操作。 */
+html:not([data-code-copy="enabled"]) pre,
+html:not([data-code-copy="enabled"]) code {
+    -webkit-user-select: none;
+    user-select: none;
+}
+html:not([data-code-copy="enabled"]) .copy { display: none !important; }
+html[data-code-copy="enabled"] pre,
+html[data-code-copy="enabled"] code {
+    -webkit-user-select: text;
+    user-select: text;
+}
+</style></head><body>
+<div class="layout"><aside class="sidebar"><div class="brand">SPRING CLASSROOM</div><p>教學版 · 一步一步帶寫</p><div class="progress"><span id="progressBar"></span></div><p id="progressText"></p><nav aria-label="教學步驟"><p class="unit-nav-label">第一單元 · 訂單登入與權限</p><a href="#start"><span>課前準備</span>先讓學生知道今天要完成什麼</a><a href="#concept"><span>白板概念</span>Security 先把關，MVC 再處理訂單</a><a href="#step1"><span>Step 1</span>加入 Spring Security，體驗預設登入</a><a href="#step2"><span>Step 2</span>建立 User 與 UserRepository</a><a href="#step3"><span>Step 3</span>建立三個測試帳號</a><a href="#password"><span>Step 3 加練</span>親手玩一次 matches()</a><a href="#step4"><span>Step 4</span>改成使用資料庫登入</a><a href="#step5"><span>Step 5</span>用 user_order 關聯使用者與訂單</a><a href="#step61"><span>Step 6-1</span>清單：管理員查全部，一般使用者查自己</a><a href="#step62"><span>Step 6-2</span>單筆：擋下直接改訂單編號的存取</a><a href="#step63"><span>Step 6-3</span>把 403 分別呈現成 HTML 與 JSON</a><a href="#step64"><span>Step 6-4</span>只有管理員可以指派與解除處理人員</a><a href="#step65"><span>Step 6-5</span>建立訂單時，再確認傳入帳號</a><a href="#step71"><span>Step 7-1</span>DTO 帶出訂單擁有者帳號</a><a href="#step72"><span>Step 7-2</span>清單與詳細頁顯示擁有者</a><a href="#step73"><span>Step 7-3</span>顯示登入帳號並加入登出按鈕</a><a href="#step8"><span>Step 8</span>整體驗收：先寫預期，再實際操作</a><a href="#trouble"><span>收尾備忘</span>常見卡關與課堂重點</a><p class="unit-nav-label">第二單元 · 自訂登入與 Captcha</p><a href="#unit2"><span>第二單元 · 課程導覽</span>自訂登入頁與 Hutool Captcha</a><a href="#u2-step1"><span>第二單元 · Step 1</span>先完成自訂 login.html</a><a href="#u2-step2"><span>第二單元 · Step 2</span>Hutool 產生圖片，Session 保存答案</a><a href="#u2-step3"><span>第二單元 · Step 3</span>圖片、輸入欄位與「換一張」</a><a href="#u2-step4"><span>第二單元 · Step 4</span>登入前加入 CaptchaFilter</a><a href="#u2-step5"><span>第二單元 · Step 5</span>每次登入嘗試後作廢，不加倒數時效</a><a href="#u2-step6"><span>第二單元 · Step 6</span>整體驗收與白板講解</a></nav></aside><main>
+<header class="hero"><div class="eyebrow">JAVA / SPRING SECURITY / JPA</div><h1>Spring Security 實作課<br>從訂單權限到自訂登入</h1><p>第一單元建立資料庫登入與訂單權限；第二單元加入自訂 login.html 與 Hutool Captcha。沿用 mock 專案實際程式，每節附完整程式碼、講解提示與完成檢查。</p><div class="tags"><span>第一單元 STEP 1—8</span><span>第二單元 STEP 1—6</span><span>完整程式碼</span><span>無外部資源依賴</span><span>可列印完整講義</span></div></header>
+<div class="toolbar"><a class="unit-jump" href="#start">第一單元：訂單權限</a><a class="unit-jump" href="#unit2">第二單元：自訂登入與 Captcha</a><button type="button" id="expand">展開所有程式碼</button><button type="button" id="collapse">收合所有程式碼</button><button type="button" id="print">列印 / 存成 PDF</button><button type="button" id="reset">重設進度</button><span id="status" class="status" role="status" aria-live="polite"></span></div>
+<p class="muted">點選程式碼標題即可展開。勾選進度會嘗試儲存在此瀏覽器；更換瀏覽器或網址不會同步。列印時會自動展開程式碼。</p>
+<noscript><p>JavaScript 未啟用：內容與程式碼仍可閱讀；互動按鈕停用，列印前請逐一展開程式碼。</p></noscript>
+<section id="start" class="lesson"><div class="section-head"><span class="step">課前準備</span><label class="done-label"><input type="checkbox" data-step="start"> 本節完成</label></div><h2>先讓學生知道今天要完成什麼</h2><p class="lead">從既有訂單系統出發，加入資料庫登入、訂單歸屬、角色限制及畫面顯示。這是一份可依序實作的單頁講義。</p><div class="grid"><div class="card"><h3>既有基礎</h3><p>Spring Boot 4.1.2、Java 17、Maven、MySQL、JPA、Thymeleaf、Lombok。原本的訂單 CRUD 已能操作。</p></div><div class="card"><h3>本次範圍</h3><p>Session 表單登入；一張訂單只有一位擁有者；管理員可以管理全部訂單。保留 CSRF 防護。</p></div></div>
+    <p>專案：<code>springboot-jpa-order-mock</code>；Java 套件：<code>com.example.demo</code>。下方路徑皆以此專案根目錄為起點。每一小節完成後再往下。</p>
+    <p>講義可直接以瀏覽器開啟這個 HTML 檔案。透過專案網址開啟時，沿用現有登入保護；不必修改 SecurityConfig 放行講義。</p>
+    <table><thead><tr><th>帳號</th><th>教學密碼</th><th>資料庫角色</th><th>用途</th></tr></thead><tbody><tr><td>alice</td><td>1111</td><td>USER</td><td>一般使用者</td></tr><tr><td>bob</td><td>2222</td><td>USER</td><td>驗證不同擁有者</td></tr><tr><td>admin</td><td>1234</td><td>ADMIN</td><td>驗證管理員權限</td></tr></tbody></table>
+    <p class="muted">以上是本機課堂練習帳號。新增帳號測試會寫入目前設定的資料庫；既有帳號不會被覆寫。</p></section><section id="concept" class="lesson"><div class="section-head"><span class="step">白板概念</span><label class="done-label"><input type="checkbox" data-step="concept"> 本節完成</label></div><h2>Security 先把關，MVC 再處理訂單</h2><p class="lead">先分清楚兩件事：認證是「你是誰」，授權是「你可以做什麼」。</p><div class="flow" aria-label="一般請求流程"><div>瀏覽器<small>帶 Session Cookie</small></div><b>→</b><div>Security Filters<small>還原身分／CSRF／登入限制</small></div><b>→</b><div>Spring MVC<small>DispatcherServlet → Controller</small></div><b>→</b><div>OrderService<small>角色與訂單歸屬檢查</small></div><b>→</b><div>Repository → DB<small>JPA 查詢與儲存</small></div></div>
+    <h3>登入時，Security 裡面發生什麼事？</h3><ol><li>未登入開啟 <code>/orders</code>，導向預設 <code>/login</code>。</li><li>表單 POST <code>/login</code>，由 <code>UsernamePasswordAuthenticationFilter</code> 接收。</li><li><code>AuthenticationManager</code> 委派 <code>DaoAuthenticationProvider</code> 驗證。</li><li>呼叫 <code>CustomUserDetailsService</code>，透過 <code>UserRepository</code> 查詢帳號、密碼雜湊值、角色與啟用狀態。</li><li><code>PasswordEncoder.matches()</code> 比對輸入密碼與儲存的雜湊值。驗證失敗則回登入錯誤頁。</li><li>驗證成功，保存登入身分至 SecurityContext，透過 Session 延續登入狀態；本課程設定導向 <code>/orders</code>。</li></ol>
+    <h3>資料關聯</h3><div class="relation"><code>user</code><span>1 → 多</span><code>user_order<br>user_id / order_id（唯一）</code><span>每張訂單最多一筆關聯</span><code>order</code></div>
+    <p><code>order</code> 資料表不用增加 <code>user_id</code> 欄位；Java 的 <code>Order</code> 仍需要 <code>User user</code> 屬性。舊訂單可以沒有關聯。</p><aside class="teacher"><strong>上課怎麼講</strong><p>登入流程在 MVC 前方完成，不需要自己寫 POST /login Controller。Spring Security 不會自動理解 user_order；訂單擁有者檢查由我們在 Service 實作。一般已登入請求不會每次重做密碼比對。</p></aside></section><section id="step1" class="lesson"><div class="section-head"><span class="step">Step 1</span><label class="done-label"><input type="checkbox" data-step="step1"> 本節完成</label></div><h2>加入 Spring Security，體驗預設登入</h2><p class="lead">先只加入依賴，觀察安全機制接管所有網頁。此時尚未使用資料庫帳號。</p><p class="path">檔案：<code>pom.xml</code></p><div class="codebox"><details open><summary>新增到 dependencies；若已存在就不要重複加入</summary>
+<div class="codebar"><span>程式碼示範 · 保留原有其他方法</span><button type="button" class="copy" data-code="code-1">複製程式碼</button></div>
+<pre><code id="code-1">&lt;dependency&gt;
+    &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+    &lt;artifactId&gt;spring-boot-starter-security&lt;/artifactId&gt;
+&lt;/dependency&gt;</code></pre></details></div><ol><li>更新 Maven 專案並重新啟動。</li><li>開啟 <code>http://localhost:8080/orders</code>。</li><li>使用預設帳號 <code>user</code> 與啟動 log 的臨時密碼登入。</li></ol><aside class="teacher"><strong>上課怎麼講</strong><p>這是還沒加入自訂 UserDetailsService 時的預設行為。做到 Step 4 後，改用資料庫帳號登入，不再使用這組臨時帳密。</p></aside><div class="verify"><strong>完成檢查</strong> 未登入會前往登入頁，預設帳密可以登入。</div></section><section id="step2" class="lesson"><div class="section-head"><span class="step">Step 2</span><label class="done-label"><input type="checkbox" data-step="step2"> 本節完成</label></div><h2>建立 User 與 UserRepository</h2><p class="lead">使用者存登入資訊；Repository 提供依 username 查帳號的方法。</p><p class="path">檔案：<code>src/main/java/com/example/demo/model/User.java</code></p><div class="codebox"><details ><summary>新增完整 User.java</summary>
+<div class="codebar"><span>程式碼示範 · 保留原有其他方法</span><button type="button" class="copy" data-code="code-2">複製程式碼</button></div>
+<pre><code id="code-2">package com.example.demo.model;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import lombok.Getter;
+import lombok.Setter;
+
+
+@Getter
+@Setter
+@Entity
+@Table(name = &quot;`user`&quot;)
+public class User {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(comment = &quot;使用者編號&quot;)
+    private Integer id;
+
+    @Column(
+        comment = &quot;登入帳號&quot;,
+        nullable = false,
+        unique = true,
+        length = 50
+    )
+    private String username;
+
+    @Column(
+        comment = &quot;密碼雜湊值&quot;,
+        nullable = false,
+        length = 255
+    )
+    private String password;
+
+    @Column(
+        comment = &quot;角色：USER 或 ADMIN&quot;,
+        nullable = false,
+        length = 20
+    )
+    private String role = &quot;USER&quot;;
+
+    @Column(
+        comment = &quot;帳號是否啟用&quot;,
+        nullable = false
+    )
+    private boolean enabled = true;
+}</code></pre></details></div><p class="path">檔案：<code>src/main/java/com/example/demo/repository/UserRepository.java</code></p><div class="codebox"><details ><summary>新增完整 UserRepository.java</summary>
+<div class="codebar"><span>程式碼示範 · 保留原有其他方法</span><button type="button" class="copy" data-code="code-3">複製程式碼</button></div>
+<pre><code id="code-3">package com.example.demo.repository;
+
+import java.util.Optional;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import com.example.demo.model.User;
+
+public interface UserRepository extends JpaRepository&lt;User, Integer&gt; {
+
+    // 根據登入帳號查詢使用者。
+    Optional&lt;User&gt; findByUsername(String username);
+}</code></pre></details></div><aside class="teacher"><strong>上課怎麼講</strong><p>本課程 MySQL 使用 @Table(name = "`user`")。username 必須唯一；password 欄位存雜湊值；role 存 USER 或 ADMIN，不存 ROLE_ADMIN。enabled 控制之後的登入是否允許。</p></aside><p>本機教學沿用既有 <code>spring.jpa.hibernate.ddl-auto=update</code>。重新啟動後檢查 user 表；本節不需要手動新增密碼。</p><div class="verify"><strong>完成檢查</strong> Entity 與 Repository 編譯成功，資料庫出現 user 表。</div></section><section id="step3" class="lesson"><div class="section-head"><span class="step">Step 3</span><label class="done-label"><input type="checkbox" data-step="step3"> 本節完成</label></div><h2>建立三個測試帳號</h2><p class="lead">用 BCrypt 編碼密碼，再寫入資料庫。透過 IDE 明確執行這個測試方法。</p><p class="path">檔案：<code>src/test/java/com/example/demo/user/Add_User.java</code></p><div class="codebox"><details ><summary>新增完整 Add_User.java</summary>
+<div class="codebar"><span>程式碼示範 · 保留原有其他方法</span><button type="button" class="copy" data-code="code-4">複製程式碼</button></div>
+<pre><code id="code-4">package com.example.demo.user;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.test.annotation.Commit;
+import org.springframework.transaction.annotation.Transactional;
+
+import com.example.demo.SpringbootJpaOrderMockApplication;
+import com.example.demo.model.User;
+import com.example.demo.repository.UserRepository;
+
+@SpringBootTest(classes = SpringbootJpaOrderMockApplication.class)
+public class Add_User {
+
+    @Autowired
+    private UserRepository userRepository;
+
+    // 先自行建立編碼器，下一步再介紹 Spring Bean。
+    private final PasswordEncoder passwordEncoder =
+            new BCryptPasswordEncoder();
+
+    @Test
+    @Transactional
+    @Commit
+    public void add() {
+        createUser(&quot;admin&quot;, &quot;1234&quot;, &quot;ADMIN&quot;);
+        createUser(&quot;alice&quot;, &quot;1111&quot;, &quot;USER&quot;);
+        createUser(&quot;bob&quot;, &quot;2222&quot;, &quot;USER&quot;);
+    }
+
+    private void createUser(
+            String username,
+            String rawPassword,
+            String role) {
+
+        // 已有帳號就略過，避免重複新增。
+        if (userRepository.findByUsername(username).isPresent()) {
+            System.out.println(&quot;帳號已存在，略過：&quot; + username);
+            return;
+        }
+
+        User user = new User();
+        user.setUsername(username);
+
+        // 儲存的是雜湊值，不是原始密碼。
+        user.setPassword(passwordEncoder.encode(rawPassword));
+
+        user.setRole(role);
+        user.setEnabled(true);
+
+        userRepository.save(user);
+
+        System.out.println(&quot;已新增帳號：&quot; + username);
+    }
+}</code></pre></details></div><aside class="teacher"><strong>上課怎麼講</strong><p>@Commit 讓這個帶 @Transactional 的測試保留新增資料。這裡先自行 new BCryptPasswordEncoder，Step 4 才介紹共用 Bean。再次執行會略過既有帳號；不會重設舊帳號的密碼。</p></aside><div class="verify"><strong>完成檢查</strong> admin、alice、bob 三個帳號存在；password 不是 1234、1111、2222 這些原始文字。</div></section><section id="password" class="lesson"><div class="section-head"><span class="step">Step 3 加練</span><label class="done-label"><input type="checkbox" data-step="password"> 本節完成</label></div><h2>親手玩一次 matches()</h2><p class="lead">這個測試只比對密碼，不會建立登入 Session。</p><p class="path">檔案：<code>src/test/java/com/example/demo/user/CheckPassword_User.java</code></p><div class="codebox"><details ><summary>新增完整 CheckPassword_User.java</summary>
+<div class="codebar"><span>程式碼示範 · 保留原有其他方法</span><button type="button" class="copy" data-code="code-5">複製程式碼</button></div>
+<pre><code id="code-5">package com.example.demo.user;
+
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
+
+import com.example.demo.SpringbootJpaOrderMockApplication;
+import com.example.demo.model.User;
+import com.example.demo.repository.UserRepository;
+
+@SpringBootTest(classes = SpringbootJpaOrderMockApplication.class)
+public class CheckPassword_User {
+
+    @Autowired
+    private UserRepository userRepository;
+
+    private final PasswordEncoder passwordEncoder =
+            new BCryptPasswordEncoder();
+
+    @Test
+    public void checkPassword() {
+
+        // 1. 查詢 alice 帳號。
+        User user = userRepository.findByUsername(&quot;alice&quot;)
+                .orElseThrow(() -&gt;
+                    new IllegalStateException(&quot;請先建立 alice 帳號&quot;)
+                );
+
+        // 2. 取得資料庫中的密碼雜湊值。
+        String encodedPassword = user.getPassword();
+
+        // 3. 比對正確密碼。
+        boolean correct = passwordEncoder.matches(
+                &quot;1111&quot;, encodedPassword
+        );
+
+        // 4. 比對錯誤密碼。
+        boolean wrong = passwordEncoder.matches(
+                &quot;9999&quot;, encodedPassword
+        );
+
+        System.out.println(&quot;輸入 1111，比對結果：&quot; + correct);
+        System.out.println(&quot;輸入 9999，比對結果：&quot; + wrong);
+
+        // 5. 確認結果符合預期。
+        assertTrue(correct, &quot;1111 應該通過驗證&quot;);
+        assertFalse(wrong, &quot;9999 應該驗證失敗&quot;);
+    }
+}</code></pre></details></div><aside class="teacher"><strong>上課怎麼講</strong><p>BCrypt 每次編碼會使用 salt，所以同一密碼的雜湊結果可能不同。不要用 encode(輸入密碼).equals(資料庫雜湊)；要用 matches(原始密碼, 資料庫雜湊)。雜湊不是解密。</p></aside><div class="verify"><strong>完成檢查</strong> 1111 比對為 true；9999 比對為 false。先確認 Step 3 的 Alice 已建立。</div></section><section id="step4" class="lesson"><div class="section-head"><span class="step">Step 4</span><label class="done-label"><input type="checkbox" data-step="step4"> 本節完成</label></div><h2>改成使用資料庫登入</h2><p class="lead">UserDetailsService 提供帳號資料；SecurityConfig 決定登入、登出與請求規則。</p><p class="path">檔案：<code>src/main/java/com/example/demo/service/CustomUserDetailsService.java</code></p><div class="codebox"><details ><summary>新增完整 CustomUserDetailsService.java</summary>
+<div class="codebar"><span>程式碼示範 · 保留原有其他方法</span><button type="button" class="copy" data-code="code-6">複製程式碼</button></div>
+<pre><code id="code-6">package com.example.demo.service;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
+import org.springframework.stereotype.Service;
+
+import com.example.demo.model.User;
+import com.example.demo.repository.UserRepository;
+
+@Service
+public class CustomUserDetailsService implements UserDetailsService {
+
+    @Autowired
+    private UserRepository userRepository;
+
+    @Override
+    public UserDetails loadUserByUsername(String username)
+            throws UsernameNotFoundException {
+
+        // 1. 根據登入帳號查詢資料庫。
+        User user = userRepository.findByUsername(username)
+                .orElseThrow(() -&gt;
+                    new UsernameNotFoundException(&quot;查無此帳號&quot;)
+                );
+
+        // 2. 轉成 Spring Security 使用的登入資料。
+        return org.springframework.security.core.userdetails.User
+                .withUsername(user.getUsername())
+                .password(user.getPassword())
+                .roles(user.getRole())
+                .disabled(!user.isEnabled())
+                .build();
+    }
+}</code></pre></details></div><p class="path">檔案：<code>src/main/java/com/example/demo/config/SecurityConfig.java</code></p><div class="codebox"><details ><summary>新增完整 SecurityConfig.java</summary>
+<div class="codebar"><span>程式碼示範 · 保留原有其他方法</span><button type="button" class="copy" data-code="code-7">複製程式碼</button></div>
+<pre><code id="code-7">package com.example.demo.config;
+
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.web.SecurityFilterChain;
+
+@Configuration
+public class SecurityConfig {
+
+    // 提供登入驗證使用的密碼編碼器。
+    @Bean
+    public PasswordEncoder passwordEncoder() {
+        return new BCryptPasswordEncoder();
+    }
+
+    // 設定請求的存取、登入與登出規則。
+    @Bean
+    public SecurityFilterChain securityFilterChain(HttpSecurity http)
+            throws Exception {
+
+        http
+            .authorizeHttpRequests(auth -&gt; auth
+                .anyRequest().authenticated()
+            )
+            .formLogin(form -&gt; form
+                .defaultSuccessUrl(&quot;/orders&quot;, true)
+                .permitAll()
+            )
+            .logout(logout -&gt; logout
+                .logoutSuccessUrl(&quot;/login?logout&quot;)
+                .permitAll()
+            );
+
+        return http.build();
+    }
+}</code></pre></details></div><aside class="teacher"><strong>上課怎麼講</strong><p>我們的 model.User 是 JPA Entity；Spring Security 的 User 是登入資料。使用完整類別名稱可避免混淆。roles("ADMIN") 會產生 ROLE_ADMIN，因此資料庫只存 ADMIN。PasswordEncoder 的比對由認證流程呼叫，UserDetailsService 只負責載入帳號。</p></aside><p><code>anyRequest().authenticated()</code> 只要求登入，還沒有區分訂單擁有者。保留 CSRF 預設防護。本設定使用 Session，不是 JWT。</p><div class="verify"><strong>完成檢查</strong> 重新啟動，alice / 1111 可以登入；錯誤密碼不能登入；登入成功導向 /orders。</div></section><section id="step5" class="lesson"><div class="section-head"><span class="step">Step 5</span><label class="done-label"><input type="checkbox" data-step="step5"> 本節完成</label></div><h2>用 user_order 關聯使用者與訂單</h2><p class="lead">先建立歸屬資料。此步尚未限制清單與單筆存取，權限檢查會在 Step 6 補齊。</p><p class="path">檔案：<code>src/main/java/com/example/demo/model/Order.java</code></p><div class="codebox"><details ><summary>補上缺少的 import（已存在的不要重複）</summary>
+<div class="codebar"><span>程式碼示範 · 保留原有其他方法</span><button type="button" class="copy" data-code="code-8">複製程式碼</button></div>
+<pre><code id="code-8">import jakarta.persistence.FetchType;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.JoinTable;
+import jakarta.persistence.ManyToOne;</code></pre></details></div><div class="codebox"><details ><summary>在 Order 類別內新增 user 屬性</summary>
+<div class="codebar"><span>程式碼示範 · 保留原有其他方法</span><button type="button" class="copy" data-code="code-9">複製程式碼</button></div>
+<pre><code id="code-9">@ManyToOne(fetch = FetchType.LAZY)
+@JoinTable(
+    name = &quot;user_order&quot;,
+    joinColumns = @JoinColumn(
+        name = &quot;order_id&quot;,
+        nullable = false,
+        unique = true
+    ),
+    inverseJoinColumns = @JoinColumn(
+        name = &quot;user_id&quot;,
+        nullable = false
+    )
+)
+private User user;</code></pre></details></div><aside class="teacher"><strong>上課怎麼講</strong><p>使用關聯表不等於一定是 ManyToMany。這裡「多張訂單屬於同一位使用者」，所以是 ManyToOne。order_id 唯一，避免一張訂單有多位擁有者；user_id 不唯一，同一使用者才能擁有多張訂單。</p></aside><p class="path">檔案：<code>src/main/java/com/example/demo/service/OrderService.java</code></p><div class="codebox"><details ><summary>新增 imports 與注入欄位（欄位放在類別內）</summary>
+<div class="codebar"><span>程式碼示範 · 保留原有其他方法</span><button type="button" class="copy" data-code="code-10">複製程式碼</button></div>
+<pre><code id="code-10">// imports
+import com.example.demo.model.User;
+import com.example.demo.repository.UserRepository;
+
+// OrderService 類別內
+@Autowired
+private UserRepository userRepository;</code></pre></details></div><div class="codebox"><details ><summary>替換原本沒有參數的 createEmpty()</summary>
+<div class="codebar"><span>程式碼示範 · 保留原有其他方法</span><button type="button" class="copy" data-code="code-11">複製程式碼</button></div>
+<pre><code id="code-11">public Integer createEmpty(String username) {
+    User user = userRepository.findByUsername(username)
+            .orElseThrow(() -&gt; new IllegalStateException(&quot;登入帳號不存在&quot;));
+
+    Order order = new Order();
+    order.setUser(user);
+    Order savedOrder = orderRepository.save(order);
+    return savedOrder.getId();
+}</code></pre></details></div><p>保留 OrderService 原有的 <code>@Service</code> 與類別層級 <code>@Transactional</code>；儲存訂單時一併維護關聯表。</p><p>以下兩個 Controller 都補上 <code>import java.security.Principal;</code>，再替換各自的新增方法。</p><p class="path">檔案：<code>src/main/java/com/example/demo/controller/OrderController.java</code></p><div class="codebox"><details ><summary>替換網頁 create()</summary>
+<div class="codebar"><span>程式碼示範 · 保留原有其他方法</span><button type="button" class="copy" data-code="code-12">複製程式碼</button></div>
+<pre><code id="code-12">@PostMapping
+public String create(Principal principal) {
+
+    // Principal 由框架提供，代表目前登入身分。
+    String username = principal.getName();
+
+    Integer orderId = orderService.createEmpty(username);
+
+    return &quot;redirect:/orders/&quot; + orderId;
+}</code></pre></details></div><p class="path">檔案：<code>src/main/java/com/example/demo/controller/RestOrderController.java</code></p><div class="codebox"><details ><summary>替換 REST createOrder()</summary>
+<div class="codebar"><span>程式碼示範 · 保留原有其他方法</span><button type="button" class="copy" data-code="code-13">複製程式碼</button></div>
+<pre><code id="code-13">@PostMapping
+public ResponseEntity&lt;ApiResponse&lt;Integer&gt;&gt; createOrder(Principal principal) {
+
+    String username = principal.getName();
+
+    Integer orderId = orderService.createEmpty(username);
+
+    return ResponseEntity.ok(
+            ApiResponse.success(&quot;新增訂單成功&quot;, orderId)
+    );
+}</code></pre></details></div><p>此 mock 專案類別名稱是 <code>RestOrderController</code>。帳號來自框架提供的 Principal，不需要在表單加入 username 欄位。</p><div class="codebox"><details ><summary>唯讀 SQL：確認訂單歸屬</summary>
+<div class="codebar"><span>程式碼示範 · 保留原有其他方法</span><button type="button" class="copy" data-code="code-14">複製程式碼</button></div>
+<pre><code id="code-14">SELECT o.id AS order_id, u.username AS owner_username
+FROM `order` o
+JOIN user_order uo ON uo.order_id = o.id
+JOIN `user` u ON u.id = uo.user_id
+ORDER BY o.id DESC;</code></pre></details></div><div class="verify"><strong>完成檢查</strong> Alice 建立訂單後，user_order 有該訂單與 Alice 的關聯；order 表沒有新增 user_id。</div></section><section id="step61" class="lesson"><div class="section-head"><span class="step">Step 6-1</span><label class="done-label"><input type="checkbox" data-step="step61"> 本節完成</label></div><h2>清單：管理員查全部，一般使用者查自己</h2><p class="lead">Controller 已經能取得登入者；Service 使用 SecurityContextHolder 讀取同一個登入身分。</p><p class="path">檔案：<code>src/main/java/com/example/demo/service/OrderService.java</code></p><div class="codebox"><details ><summary>新增 Security imports</summary>
+<div class="codebar"><span>程式碼示範 · 保留原有其他方法</span><button type="button" class="copy" data-code="code-15">複製程式碼</button></div>
+<pre><code id="code-15">import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.authentication.AnonymousAuthenticationToken;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;</code></pre></details></div><div class="codebox"><details ><summary>類別內新增兩個共用方法</summary>
+<div class="codebar"><span>程式碼示範 · 保留原有其他方法</span><button type="button" class="copy" data-code="code-16">複製程式碼</button></div>
+<pre><code id="code-16">private Authentication getCurrentAuthentication() {
+
+    Authentication authentication =
+            SecurityContextHolder.getContext().getAuthentication();
+
+    // 排除沒有身分、未認證或匿名身分。
+    if (authentication == null
+            || !authentication.isAuthenticated()
+            || authentication instanceof AnonymousAuthenticationToken) {
+
+        throw new AccessDeniedException(&quot;請先登入&quot;);
+    }
+
+    return authentication;
+}
+
+private boolean isAdmin(Authentication authentication) {
+
+    return authentication.getAuthorities().stream()
+            .anyMatch(authority -&gt;
+                &quot;ROLE_ADMIN&quot;.equals(authority.getAuthority())
+            );
+}</code></pre></details></div><p class="path">檔案：<code>src/main/java/com/example/demo/repository/OrderRepository.java</code></p><div class="codebox"><details ><summary>在介面內新增查詢；List、Query、Param 已在原檔匯入</summary>
+<div class="codebar"><span>程式碼示範 · 保留原有其他方法</span><button type="button" class="copy" data-code="code-17">複製程式碼</button></div>
+<pre><code id="code-17">@Query(&quot;&quot;&quot;
+    select distinct o
+    from Order o
+    left join fetch o.items item
+    left join fetch item.product
+    where o.user.username = :username
+    &quot;&quot;&quot;)
+List&lt;Order&gt; findAllByUsernameWithItems(@Param(&quot;username&quot;) String username);</code></pre></details></div><p class="path">檔案：<code>src/main/java/com/example/demo/service/OrderService.java</code></p><div class="codebox"><details ><summary>替換 findAll()</summary>
+<div class="codebar"><span>程式碼示範 · 保留原有其他方法</span><button type="button" class="copy" data-code="code-18">複製程式碼</button></div>
+<pre><code id="code-18">@Transactional(readOnly = true)
+public List&lt;OrderDto&gt; findAll() {
+
+    Authentication authentication = getCurrentAuthentication();
+
+    List&lt;Order&gt; orders;
+
+    if (isAdmin(authentication)) {
+        // 管理員：查詢全部訂單。
+        orders = orderRepository.findAllWithItems();
+    } else {
+        // 一般使用者：只查詢自己的訂單。
+        orders = orderRepository.findAllByUsernameWithItems(
+                authentication.getName()
+        );
+    }
+
+    return orders.stream()
+            .map(this::toOrderDto)
+            .toList();
+}</code></pre></details></div><aside class="teacher"><strong>上課怎麼講</strong><p>JPQL 用 Entity 與屬性名稱。o.user.username 透過映射查擁有者；left join fetch 保留沒有明細的訂單並載入明細與商品。清單過濾不等於單筆安全，下一步要擋直接改網址。</p></aside><div class="verify"><strong>完成檢查</strong> Alice、Bob 的 /orders 與 /api/orders 只看到自己的資料；Admin 看到全部。</div></section><section id="step62" class="lesson"><div class="section-head"><span class="step">Step 6-2</span><label class="done-label"><input type="checkbox" data-step="step62"> 本節完成</label></div><h2>單筆：擋下直接改訂單編號的存取</h2><p class="lead">把歸屬檢查集中在 getOrder()，查詢與修改共用同一條規則。</p><p class="path">檔案：<code>src/main/java/com/example/demo/service/OrderService.java</code></p><div class="codebox"><details ><summary>替換 getOrder()</summary>
+<div class="codebar"><span>程式碼示範 · 保留原有其他方法</span><button type="button" class="copy" data-code="code-19">複製程式碼</button></div>
+<pre><code id="code-19">private Order getOrder(Integer orderId) {
+
+    // 1. 取得目前登入者。
+    Authentication authentication = getCurrentAuthentication();
+
+    // 2. 查詢訂單，不存在就停止。
+    Order order = orderRepository.findByIdWithItems(orderId)
+            .orElseThrow(() -&gt; new NoSuchElementException(&quot;查無訂單&quot;));
+
+    // 3. 管理員可以存取所有訂單，包括沒有擁有者的舊訂單。
+    if (isAdmin(authentication)) {
+        return order;
+    }
+
+    // 4. 一般使用者只能存取自己的訂單。
+    User owner = order.getUser();
+
+    if (owner == null
+            || !authentication.getName().equals(owner.getUsername())) {
+
+        throw new AccessDeniedException(&quot;你沒有權限存取這張訂單&quot;);
+    }
+
+    // 5. 權限檢查通過，回傳訂單。
+    return order;
+}</code></pre></details></div><aside class="teacher"><strong>上課怎麼講</strong><p>先查訂單，管理員直接通過；一般使用者必須是擁有者。owner 為 null 的舊訂單只讓管理員存取。findById、addItem、updateQuantity、removeItem、checkout、cancelOrder 都要先走 getOrder。</p></aside><p>管理員通過身分檢查後，仍受原本 <code>checkEditable()</code> 等訂單狀態規則限制。</p><div class="verify"><strong>完成檢查</strong> Alice 開自己的訂單正常，直接輸入 Bob 的訂單網址會得到 403。</div></section><section id="step63" class="lesson"><div class="section-head"><span class="step">Step 6-3</span><label class="done-label"><input type="checkbox" data-step="step63"> 本節完成</label></div><h2>把 403 分別呈現成 HTML 與 JSON</h2><p class="lead">Service 負責判斷能不能操作；MVC 的例外處理決定拒絕時回應什麼。</p><p class="path">檔案：<code>src/main/java/com/example/demo/controller/OrderController.java</code></p><div class="codebox"><details ><summary>新增 imports（Model 已存在）</summary>
+<div class="codebar"><span>程式碼示範 · 保留原有其他方法</span><button type="button" class="copy" data-code="code-20">複製程式碼</button></div>
+<pre><code id="code-20">import org.springframework.http.HttpStatus;
+import org.springframework.security.access.AccessDeniedException;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.ResponseStatus;</code></pre></details></div><div class="codebox"><details ><summary>類別內新增網頁例外處理</summary>
+<div class="codebar"><span>程式碼示範 · 保留原有其他方法</span><button type="button" class="copy" data-code="code-21">複製程式碼</button></div>
+<pre><code id="code-21">@ExceptionHandler(AccessDeniedException.class)
+@ResponseStatus(HttpStatus.FORBIDDEN)
+public String handleAccessDenied(
+        AccessDeniedException ex,
+        Model model) {
+
+    model.addAttribute(&quot;message&quot;, ex.getMessage());
+
+    return &quot;access-denied&quot;;
+}</code></pre></details></div><p class="path">檔案：<code>src/main/resources/templates/access-denied.html</code></p><div class="codebox"><details ><summary>新增完整錯誤頁</summary>
+<div class="codebar"><span>程式碼示範 · 保留原有其他方法</span><button type="button" class="copy" data-code="code-22">複製程式碼</button></div>
+<pre><code id="code-22">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;zh-Hant&quot; xmlns:th=&quot;http://www.thymeleaf.org&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;title&gt;權限不足&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;403：權限不足&lt;/h1&gt;
+
+    &lt;p th:text=&quot;${message}&quot;&gt;你沒有權限執行此操作&lt;/p&gt;
+
+    &lt;a th:href=&quot;@{/orders}&quot;&gt;返回訂單清單&lt;/a&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></details></div><p class="path">檔案：<code>src/main/java/com/example/demo/exception/GlobalExceptionHandler.java</code></p><div class="codebox"><details ><summary>新增 import</summary>
+<div class="codebar"><span>程式碼示範 · 保留原有其他方法</span><button type="button" class="copy" data-code="code-23">複製程式碼</button></div>
+<pre><code id="code-23">import org.springframework.security.access.AccessDeniedException;</code></pre></details></div><div class="codebox"><details ><summary>在原有 @RestControllerAdvice 類別內新增方法</summary>
+<div class="codebar"><span>程式碼示範 · 保留原有其他方法</span><button type="button" class="copy" data-code="code-24">複製程式碼</button></div>
+<pre><code id="code-24">@ExceptionHandler(AccessDeniedException.class)
+public ResponseEntity&lt;ApiResponse&lt;Void&gt;&gt; handleAccessDenied(
+        AccessDeniedException ex) {
+
+    return ResponseEntity.status(HttpStatus.FORBIDDEN)
+            .body(ApiResponse.&lt;Void&gt;error(ex.getMessage()));
+}</code></pre></details></div><aside class="teacher"><strong>上課怎麼講</strong><p>網頁 Controller 的本地 handler 優先處理自己的例外；REST 則由共用 Advice 處理。本 mock 保留原本不限定範圍的 @RestControllerAdvice。畫面寫「403」不代表 HTTP 真的是 403；要有 @ResponseStatus 或 ResponseEntity.status。</p></aside><p>這裡處理的是 MVC 呼叫 Service 拋出的例外；CSRF 等 Security Filter 階段的錯誤仍由 Security 處理。</p><div class="verify"><strong>完成檢查</strong> Alice 存取 Bob 的網頁訂單，顯示權限不足頁；API 回應 message 與 data: null，兩者 HTTP 狀態都是 403。</div></section><section id="step64" class="lesson"><div class="section-head"><span class="step">Step 6-4</span><label class="done-label"><input type="checkbox" data-step="step64"> 本節完成</label></div><h2>只有管理員可以指派與解除處理人員</h2><p class="lead">「可以看自己的訂單」不代表「可以指派處理人員」。這是另一層操作權限。</p><p class="path">檔案：<code>src/main/java/com/example/demo/service/OrderService.java</code></p><div class="codebox"><details ><summary>新增 checkAdmin()</summary>
+<div class="codebar"><span>程式碼示範 · 保留原有其他方法</span><button type="button" class="copy" data-code="code-25">複製程式碼</button></div>
+<pre><code id="code-25">private void checkAdmin() {
+
+    Authentication authentication = getCurrentAuthentication();
+
+    if (!isAdmin(authentication)) {
+        throw new AccessDeniedException(&quot;只有管理員可以操作&quot;);
+    }
+}</code></pre></details></div><div class="codebox"><details ><summary>替換 addStaff()</summary>
+<div class="codebar"><span>程式碼示範 · 保留原有其他方法</span><button type="button" class="copy" data-code="code-26">複製程式碼</button></div>
+<pre><code id="code-26">public void addStaff(Integer orderId, Integer staffId) {
+
+    // 先檢查操作權限。
+    checkAdmin();
+
+    Order order = getOrder(orderId);
+
+    Staff staff = staffRepository.findById(staffId)
+            .orElseThrow(() -&gt; new NoSuchElementException(&quot;查無處理人員&quot;));
+
+    order.addStaff(staff);
+}</code></pre></details></div><div class="codebox"><details ><summary>替換 removeStaff()</summary>
+<div class="codebar"><span>程式碼示範 · 保留原有其他方法</span><button type="button" class="copy" data-code="code-27">複製程式碼</button></div>
+<pre><code id="code-27">public void removeStaff(Integer orderId, Integer staffId) {
+
+    // 先檢查操作權限。
+    checkAdmin();
+
+    Order order = getOrder(orderId);
+
+    order.getStaffs().removeIf(
+            staff -&gt; staff.getId().equals(staffId)
+    );
+}</code></pre></details></div><aside class="teacher"><strong>上課怎麼講</strong><p>checkAdmin 放在操作開始處，通過後才查訂單與修改資料。即使未來隱藏一般使用者的指派按鈕，後端檢查仍要保留。網頁與 API 共用 Service，所以使用同一套規則。</p></aside><div class="verify"><strong>完成檢查</strong> Admin 指派成功；Alice 即使在自己的訂單也被拒絕，重新查詢確認關聯沒有被修改；Admin 可以解除指派。</div></section><section id="step65" class="lesson"><div class="section-head"><span class="step">Step 6-5</span><label class="done-label"><input type="checkbox" data-step="step65"> 本節完成</label></div><h2>建立訂單時，再確認傳入帳號</h2><p class="lead">Controller 已從 Principal 取得帳號；Service 也明確維護「只能替自己建立訂單」的規則。</p><p class="path">檔案：<code>src/main/java/com/example/demo/service/OrderService.java</code></p><div class="codebox"><details ><summary>替換 Step 5 的 createEmpty(String username)</summary>
+<div class="codebar"><span>程式碼示範 · 保留原有其他方法</span><button type="button" class="copy" data-code="code-28">複製程式碼</button></div>
+<pre><code id="code-28">public Integer createEmpty(String username) {
+
+    // 1. 取得目前登入身分。
+    Authentication authentication = getCurrentAuthentication();
+
+    // 2. 傳入帳號必須與目前登入帳號一致。
+    if (!authentication.getName().equals(username)) {
+        throw new AccessDeniedException(&quot;只能以自己的帳號建立訂單&quot;);
+    }
+
+    // 3. 根據帳號查詢資料庫中的使用者。
+    User user = userRepository.findByUsername(username)
+            .orElseThrow(() -&gt;
+                new IllegalStateException(&quot;登入帳號不存在&quot;)
+            );
+
+    // 4. 建立訂單，設定擁有者。
+    Order order = new Order();
+    order.setUser(user);
+
+    // 5. 儲存訂單與 user_order 關聯。
+    Order savedOrder = orderRepository.save(order);
+
+    return savedOrder.getId();
+}</code></pre></details></div><aside class="teacher"><strong>上課怎麼講</strong><p>Alice 的登入身分只能呼叫 createEmpty("alice")；傳入 bob 就拒絕。正常 Controller 已傳入自己的帳號，所以畫面行為不變。Admin 也只能替自己建立新訂單，但能管理他人的既有訂單。</p></aside><div class="verify"><strong>完成檢查</strong> 三個帳號各建立一筆新訂單，用 Step 5 的唯讀 SQL 確認各自擁有者。網頁正常建立只驗證成功流程，不代表已執行參數不一致的測試。</div></section><section id="step71" class="lesson"><div class="section-head"><span class="step">Step 7-1</span><label class="done-label"><input type="checkbox" data-step="step71"> 本節完成</label></div><h2>DTO 帶出訂單擁有者帳號</h2><p class="lead">前端只需要 username；不要把含密碼雜湊值的整個 User Entity 傳出去。</p><p class="path">檔案：<code>src/main/java/com/example/demo/dto/OrderDto.java</code></p><div class="codebox"><details ><summary>替換完整 OrderDto.java；保留 ItemDto 與 StaffDto 結構</summary>
+<div class="codebar"><span>程式碼示範 · 保留原有其他方法</span><button type="button" class="copy" data-code="code-29">複製程式碼</button></div>
+<pre><code id="code-29">package com.example.demo.dto;
+
+import java.util.List;
+
+import com.example.demo.model.OrderStatus;
+
+import lombok.AllArgsConstructor;
+import lombok.Data;
+
+
+@Data
+@AllArgsConstructor
+public class OrderDto {
+
+    private Integer id;
+    private OrderStatus status;
+    private Long total;
+    private String invoiceNo;
+
+    // 訂單擁有者帳號；沒有擁有者的舊訂單為 null。
+    private String ownerUsername;
+
+    private List&lt;ItemDto&gt; items;
+    private List&lt;StaffDto&gt; staffs;
+
+
+    // 定義明細的回傳格式
+    @Data
+    @AllArgsConstructor
+    public static class ItemDto {
+        private Integer id;
+        private Integer productId;
+        private String productName;
+        private Integer quantity;
+        private Integer unitPrice;
+        private Long subTotal;
+    }
+
+    // 定義人員回傳格式
+    @Data
+    @AllArgsConstructor
+    public static class StaffDto {
+        private Integer id;
+        private String name;
+    }
+}</code></pre></details></div><p class="path">檔案：<code>src/main/java/com/example/demo/service/OrderService.java</code></p><div class="codebox"><details ><summary>替換 toOrderDto()</summary>
+<div class="codebar"><span>程式碼示範 · 保留原有其他方法</span><button type="button" class="copy" data-code="code-30">複製程式碼</button></div>
+<pre><code id="code-30">private OrderDto toOrderDto(Order order) {
+
+    List&lt;OrderDto.StaffDto&gt; staffs = order.getStaffs().stream()
+            .map(this::toStaffDto)
+            .toList();
+
+    List&lt;OrderDto.ItemDto&gt; items = order.getItems().stream()
+            .map(this::toItemDto)
+            .toList();
+
+    long total = items.stream()
+            .mapToLong(OrderDto.ItemDto::getSubTotal)
+            .sum();
+
+    String invoiceNo = order.getInvoice() == null
+            ? null
+            : order.getInvoice().getInvoiceNo();
+
+    // 舊訂單可能沒有擁有者，必須先檢查 null。
+    User owner = order.getUser();
+
+    String ownerUsername = owner == null
+            ? null
+            : owner.getUsername();
+
+    // 參數順序對應 OrderDto 的欄位順序。
+    return new OrderDto(
+            order.getId(),
+            order.getStatus(),
+            total,
+            invoiceNo,
+            ownerUsername,
+            items,
+            staffs
+    );
+}</code></pre></details></div><aside class="teacher"><strong>上課怎麼講</strong><p>@AllArgsConstructor 依欄位順序產生建構子，因此 ownerUsername 的位置必須對上參數。mock 的方法名稱是 toOrderDto。轉換在 Service 的交易範圍內讀取 User；舊訂單先判斷 null。</p></aside><div class="verify"><strong>完成檢查</strong> 登入後開 /api/orders，每筆訂單多出 ownerUsername；舊訂單的值可以是 null。</div></section><section id="step72" class="lesson"><div class="section-head"><span class="step">Step 7-2</span><label class="done-label"><input type="checkbox" data-step="step72"> 本節完成</label></div><h2>清單與詳細頁顯示擁有者</h2><p class="lead">畫面讀取 OrderDto.ownerUsername，讓管理員清楚知道每張訂單屬於誰。</p><p class="path">檔案：<code>src/main/resources/templates/list.html</code></p><div class="codebox"><details ><summary>替換原本整個訂單 table</summary>
+<div class="codebar"><span>程式碼示範 · 保留原有其他方法</span><button type="button" class="copy" data-code="code-31">複製程式碼</button></div>
+<pre><code id="code-31">&lt;table th:unless=&quot;${#lists.isEmpty(orders)}&quot; border=&quot;1&quot;&gt;
+            &lt;thead&gt;
+                &lt;tr&gt;
+                    &lt;th&gt;訂單編號&lt;/th&gt;
+                    &lt;th&gt;訂單擁有者&lt;/th&gt;
+                    &lt;th&gt;訂單狀態&lt;/th&gt;
+                    &lt;th&gt;總金額&lt;/th&gt;
+                    &lt;th&gt;發票號碼&lt;/th&gt;
+                    &lt;th&gt;操作&lt;/th&gt;
+                &lt;/tr&gt;
+            &lt;/thead&gt;
+            &lt;tbody&gt;
+                &lt;!-- 逐筆取出 orders, 每一筆叫做 order --&gt;
+                &lt;tr th:each=&quot;order : ${orders}&quot;&gt;
+                    &lt;td th:text=&quot;${order.id}&quot;&gt;&lt;/td&gt;
+                    &lt;td th:text=&quot;${order.ownerUsername == null
+                            ? &#x27;未指定（舊訂單）&#x27;
+                            : order.ownerUsername}&quot;&gt;
+                    &lt;/td&gt;
+                    &lt;td th:text=&quot;${order.status}&quot;&gt;&lt;/td&gt;
+                    &lt;td th:text=&quot;${order.total}&quot;&gt;&lt;/td&gt;
+                    &lt;td th:text=&quot;${order.invoiceNo == null ? &#x27;尚未開立&#x27; : order.invoiceNo}&quot;&gt;&lt;/td&gt;
+                    &lt;td&gt;
+                        &lt;a th:href=&quot;@{/orders/{id}(id=${order.id})}&quot;&gt;
+                        查看細目
+                        &lt;/a&gt;
+                    &lt;/td&gt;
+                &lt;/tr&gt;
+            &lt;/tbody&gt;
+
+        &lt;/table&gt;</code></pre></details></div><p class="path">檔案：<code>src/main/resources/templates/detail.html</code></p><div class="codebox"><details ><summary>在訂單編號的 p 後面新增</summary>
+<div class="codebar"><span>程式碼示範 · 保留原有其他方法</span><button type="button" class="copy" data-code="code-32">複製程式碼</button></div>
+<pre><code id="code-32">&lt;p&gt;
+    訂單擁有者：
+    &lt;span th:text=&quot;${order.ownerUsername == null
+            ? &#x27;未指定（舊訂單）&#x27;
+            : order.ownerUsername}&quot;&gt;&lt;/span&gt;
+&lt;/p&gt;</code></pre></details></div><aside class="teacher"><strong>上課怎麼講</strong><p>表頭 th 與資料 td 要放在相同欄位位置。「未指定」只是顯示文字，不會補寫資料庫關聯。這個專案的模板直接放在 templates，不是 templates/orders。</p></aside><div class="verify"><strong>完成檢查</strong> Admin 看 Alice 訂單時，擁有者仍是 alice；沒有擁有者的舊訂單顯示「未指定（舊訂單）」。</div></section><section id="step73" class="lesson"><div class="section-head"><span class="step">Step 7-3</span><label class="done-label"><input type="checkbox" data-step="step73"> 本節完成</label></div><h2>顯示登入帳號並加入登出按鈕</h2><p class="lead">把目前操作系統的人與訂單擁有者並排比較，再完成登出流程。</p><p class="path">檔案：<code>src/main/java/com/example/demo/controller/OrderController.java</code></p><div class="codebox"><details ><summary>新增 import</summary>
+<div class="codebar"><span>程式碼示範 · 保留原有其他方法</span><button type="button" class="copy" data-code="code-33">複製程式碼</button></div>
+<pre><code id="code-33">import org.springframework.web.bind.annotation.ModelAttribute;</code></pre></details></div><div class="codebox"><details ><summary>在 Controller 類別內新增；Principal 已匯入</summary>
+<div class="codebar"><span>程式碼示範 · 保留原有其他方法</span><button type="button" class="copy" data-code="code-34">複製程式碼</button></div>
+<pre><code id="code-34">@ModelAttribute(&quot;username&quot;)
+public String username(Principal principal) {
+    return principal.getName();
+}</code></pre></details></div><p>在 <code>list.html</code> 與 <code>detail.html</code> 各自的標題 <code>&lt;h1&gt;…&lt;/h1&gt;</code> 後新增相同區塊：</p><div class="codebox"><details ><summary>兩個頁面都新增；放在 h1 外面，且不要巢狀 form</summary>
+<div class="codebar"><span>程式碼示範 · 保留原有其他方法</span><button type="button" class="copy" data-code="code-35">複製程式碼</button></div>
+<pre><code id="code-35">&lt;p&gt;
+    目前登入帳號：
+    &lt;span th:text=&quot;${username}&quot;&gt;&lt;/span&gt;
+&lt;/p&gt;
+
+&lt;form th:action=&quot;@{/logout}&quot; method=&quot;post&quot;&gt;
+    &lt;button type=&quot;submit&quot;&gt;登出&lt;/button&gt;
+&lt;/form&gt;
+
+&lt;hr /&gt;</code></pre></details></div><aside class="teacher"><strong>上課怎麼講</strong><p>@ModelAttribute 方法替這個 Controller 的一般請求準備 username。Admin 查看 Alice 訂單時，username 是 admin，ownerUsername 是 alice。h1 只放標題，不包住 p、form 與 hr。</p></aside><p>POST /logout 由 Spring Security 處理。Thymeleaf 的 th:action POST 表單會配合 Security 自動加入 CSRF token；登出後使目前 Session 失效、清除登入資訊，再前往 /login?logout。不要為此關閉 CSRF。</p><div class="verify"><strong>完成檢查</strong> 兩頁均顯示登入帳號；登出回到登入頁；重新輸入 /orders 再次要求登入。</div></section><section id="step8" class="lesson"><div class="section-head"><span class="step">Step 8</span><label class="done-label"><input type="checkbox" data-step="step8"> 本節完成</label></div><h2>整體驗收：先寫預期，再實際操作</h2><p class="lead">以下勾選代表你本次課堂的驗收進度。A、B 請換成實際訂單編號；切換帳號要先登出。</p><table><thead><tr><th>完成</th><th>操作</th><th>預期結果</th></tr></thead><tbody><tr><td><input type="checkbox" data-check="verify-0" aria-label="驗收：未登入開 /orders"></td><td>未登入開 /orders</td><td>導向登入頁</td></tr><tr><td><input type="checkbox" data-check="verify-1" aria-label="驗收：Alice 輸入錯誤密碼"></td><td>Alice 輸入錯誤密碼</td><td>登入失敗</td></tr><tr><td><input type="checkbox" data-check="verify-2" aria-label="驗收：Alice / 1111 登入並建立訂單 A"></td><td>Alice / 1111 登入並建立訂單 A</td><td>清單只有自己的訂單，擁有者 alice</td></tr><tr><td><input type="checkbox" data-check="verify-3" aria-label="驗收：Bob / 2222 登入並建立訂單 B"></td><td>Bob / 2222 登入並建立訂單 B</td><td>清單只有自己的訂單，看不到 A</td></tr><tr><td><input type="checkbox" data-check="verify-4" aria-label="驗收：Alice 輸入 /orders/B"></td><td>Alice 輸入 /orders/B</td><td>自訂錯誤頁，HTTP 403</td></tr><tr><td><input type="checkbox" data-check="verify-5" aria-label="驗收：同一已登入瀏覽器開 /api/orders/B"></td><td>同一已登入瀏覽器開 /api/orders/B</td><td>JSON 錯誤內容，HTTP 403</td></tr><tr><td><input type="checkbox" data-check="verify-6" aria-label="驗收：Admin / 1234 登入"></td><td>Admin / 1234 登入</td><td>可查看 A、B 與舊訂單</td></tr><tr><td><input type="checkbox" data-check="verify-7" aria-label="驗收：Admin 查看 A"></td><td>Admin 查看 A</td><td>目前登入 admin，訂單擁有者 alice</td></tr><tr><td><input type="checkbox" data-check="verify-8" aria-label="驗收：Admin 在 A 指派存在的人員"></td><td>Admin 在 A 指派存在的人員</td><td>成功新增關聯</td></tr><tr><td><input type="checkbox" data-check="verify-9" aria-label="驗收：Alice 在 A 解除該人員"></td><td>Alice 在 A 解除該人員</td><td>HTTP 403，重新開啟確認指派仍存在</td></tr><tr><td><input type="checkbox" data-check="verify-10" aria-label="驗收：Admin 解除該人員"></td><td>Admin 解除該人員</td><td>成功解除關聯</td></tr><tr><td><input type="checkbox" data-check="verify-11" aria-label="驗收：Admin 查看無擁有者的舊訂單（若有）"></td><td>Admin 查看無擁有者的舊訂單（若有）</td><td>正常顯示「未指定（舊訂單）」</td></tr><tr><td><input type="checkbox" data-check="verify-12" aria-label="驗收：修改已付款訂單明細"></td><td>修改已付款訂單明細</td><td>原本的狀態檢查仍會拒絕，Admin 也不例外</td></tr><tr><td><input type="checkbox" data-check="verify-13" aria-label="驗收：按登出後重新輸入 /orders"></td><td>按登出後重新輸入 /orders</td><td>重新要求登入</td></tr></tbody></table><p>同一個無痕工作階段的視窗可能共用 Cookie。比較 Alice 與 Bob 時，可依序登出登入，或使用不同瀏覽器設定檔。</p><div class="codebox"><details ><summary>僅編譯正式程式，不執行資料庫測試</summary>
+<div class="codebar"><span>程式碼示範 · 保留原有其他方法</span><button type="button" class="copy" data-code="code-36">複製程式碼</button></div>
+<pre><code id="code-36">mvn -o -DskipTests compile</code></pre></details></div><p>在專案根目錄執行；<code>-o</code> 是離線模式，若尚未下載依賴，先在可連線環境移除 <code>-o</code> 執行一次。</p><aside class="teacher"><strong>上課怎麼講</strong><p>編譯成功不代表網頁渲染與授權已驗證。開發者工具 Network 確認 HTTP 403；拒絕寫入後重新查詢，確認資料真的沒變。不要直接跑全部教學測試，部分測試有 @Commit 會寫入資料。</p></aside><div class="verify"><strong>延伸觀察：CSRF</strong> 正常表單 POST 應含 _csrf 隱藏欄位；缺少或錯誤 token 會被 Security 拒絕。測擁有者限制時，先保持已登入且 CSRF 正確，避免把兩種 403 混在一起。</div></section><section id="trouble" class="lesson"><div class="section-head"><span class="step">收尾備忘</span><label class="done-label"><input type="checkbox" data-step="trouble"> 本節完成</label></div><h2>常見卡關與課堂重點</h2><p class="lead">本課程保留 Spring Security 預設登入頁；角色與訂單權限集中在後端。</p><table><thead><tr><th>現象</th><th>優先檢查</th></tr></thead><tbody>
+    <tr><td>加入 ownerUsername 後編譯失敗</td><td>OrderDto 欄位順序與 new OrderDto(...) 的參數是否一致。</td></tr>
+    <tr><td>一般使用者看不到舊訂單</td><td>舊訂單沒有 user_order 關聯，這是本課程預期規則。</td></tr>
+    <tr><td>頁面變大或標題怪異</td><td>登入資訊與 form 是否被包在 h1 裡；是否有巢狀 form。</td></tr>
+    <tr><td>POST 被擋但沒看到自訂訊息</td><td>檢查 CSRF token；Filter 的錯誤不走 MVC 的例外 handler。</td></tr>
+    <tr><td>角色修改後登入狀態沒有立即改變</td><td>登出再登入；角色與 enabled 主要在登入時載入，本課程未做既有 Session 即時撤銷。</td></tr>
+    <tr><td>未登入呼叫 API 卻收到登入頁</td><td>目前是 Session 表單登入設定，未登入會重導向，沒有另做 API JSON 401。</td></tr>
+    <tr><td>直接呼叫 OrderService 的舊測試失敗</td><td>受保護方法現在需要登入身分；後續可用 Spring Security Test 的模擬認證測試，勿刪除權限檢查。</td></tr>
+    <tr><td>講義網址登入後先跳到 /orders</td><td>defaultSuccessUrl("/orders", true) 固定導向；登入後再次開啟講義網址即可。</td></tr>
+    </tbody></table>
+    <h3>最後請學生回答</h3><ol><li>UserDetailsService 與 PasswordEncoder 分別負責什麼？</li><li>為什麼關聯表用 ManyToOne，而不是 ManyToMany？</li><li>為什麼清單過濾之後，getOrder 還要檢查擁有者？</li><li>為什麼隱藏按鈕不能取代 Service 的授權檢查？</li><li>目前登入帳號與訂單擁有者有什麼不同？</li></ol>
+    <h3>對照教材與官方參考</h3><p>原始教材：<code>springboot-jpa-order/docs/spring-security-teaching-guide.md</code>。本頁依 mock 的實際類別、方法及模板位置調整。</p>
+    <ul><li><a href="https://docs.spring.io/spring-security/reference/servlet/authentication/passwords/dao-authentication-provider.html">Spring Security：DaoAuthenticationProvider</a></li><li><a href="https://docs.spring.io/spring-security/reference/servlet/authentication/logout.html">Spring Security：登出</a></li><li><a href="https://docs.spring.io/spring-security/reference/servlet/exploits/csrf.html">Spring Security：CSRF</a></li><li><a href="https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller/ann-exceptionhandler.html">Spring MVC：例外處理</a></li></ul></section><section id="unit2" class="lesson"><div class="section-head"><span class="step">第二單元 · 課程導覽</span><label class="done-label"><input type="checkbox" data-step="unit2"> 本節完成</label></div><h2>自訂登入頁與 Hutool Captcha</h2><p class="lead">接續第一單元：把預設登入頁換成自己的 login.html，再加入圖片檢核碼與登入前驗證。</p><div class="grid"><div class="card"><h3>這次會完成</h3><p>自訂登入頁、Hutool 圖片、換一張、Session 答案、CaptchaFilter 與錯誤提示。</p></div><div class="card"><h3>本課程採用的規則</h3><p>不設檢核碼倒數期限；每次登入嘗試進入檢核碼驗證後即作廢。換圖會取代舊答案，Session 結束也會失效。</p></div></div>
+    <p>沿用 <code>springboot-jpa-order-mock</code>、三個教學帳號與 <code>orders.css</code>。Spring Security 沒有內建圖片 CAPTCHA；本單元使用 <code>cn.hutool:hutool-captcha:5.8.48</code>，不用自行寫 Java 繪圖。</p>
+    <table><thead><tr><th>步驟</th><th>目標</th><th>主要檔案</th></tr></thead><tbody>
+    <tr><td>Step 1</td><td>先讓自訂登入頁可以登入</td><td>LoginController、login.html、SecurityConfig</td></tr>
+    <tr><td>Step 2</td><td>產生圖片並保存答案</td><td>pom.xml、CaptchaController</td></tr>
+    <tr><td>Step 3</td><td>顯示圖片、輸入與換圖</td><td>login.html</td></tr>
+    <tr><td>Step 4</td><td>帳密驗證前先檢查檢核碼</td><td>CaptchaFilter、SecurityConfig、login.html</td></tr>
+    <tr><td>Step 5</td><td>使用後作廢，不加時效</td><td>CaptchaFilter、login.html</td></tr>
+    <tr><td>Step 6</td><td>整體驗收與白板複習</td><td>瀏覽器與 IDE Debug</td></tr></tbody></table>
+    <div class="flow"><div>GET /login<small>顯示自訂頁面</small></div><b>→</b><div>GET /captcha<small>圖片給瀏覽器；答案存 Session</small></div><b>→</b><div>POST /login<small>CSRF → CaptchaFilter</small></div><b>→</b><div>帳密驗證<small>通過後進入 /orders</small></div></div><aside class="teacher"><strong>上課怎麼講</strong><p>CAPTCHA 與 CSRF 是兩件事。檢核碼是額外的登入檢查；CSRF 防護繼續保留。Session 在尚未登入時也能存在，所以可以保存登入前的檢核碼。這是流程教學版，不把簡單圖片視為完整的自動化攻擊防護。</p></aside></section><section id="u2-step1" class="lesson"><div class="section-head"><span class="step">第二單元 · Step 1</span><label class="done-label"><input type="checkbox" data-step="u2-step1"> 本節完成</label></div><h2>先完成自訂 login.html</h2><p class="lead">本步只做帳密登入。圖片檢核碼從下一步開始，避免一次混入太多變動。</p><p class="path">檔案：<code>src/main/java/com/example/demo/controller/LoginController.java</code></p><div class="codebox"><details ><summary>新增完整 LoginController.java</summary><div class="codebar"><span>依標題新增或替換；其餘程式保留</span><button type="button" class="copy" data-code="code-37">複製程式碼</button></div><pre><code id="code-37">package com.example.demo.controller;
+
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
+
+@Controller
+public class LoginController {
+
+    // 只負責顯示登入頁。
+    @GetMapping(&quot;/login&quot;)
+    public String login() {
+        return &quot;login&quot;;
+    }
+}</code></pre></details></div><p class="path">檔案：<code>src/main/resources/templates/login.html</code></p><div class="codebox"><details ><summary>新增完整 login.html：本步尚未加入檢核碼</summary><div class="codebar"><span>依標題新增或替換；其餘程式保留</span><button type="button" class="copy" data-code="code-38">複製程式碼</button></div><pre><code id="code-38">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;zh-Hant&quot; xmlns:th=&quot;http://www.thymeleaf.org&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+    &lt;title&gt;登入訂單系統&lt;/title&gt;
+    &lt;link rel=&quot;stylesheet&quot; th:href=&quot;@{/css/orders.css}&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;登入訂單系統&lt;/h1&gt;
+
+    &lt;div th:if=&quot;${param.error}&quot; role=&quot;alert&quot;&gt;
+        登入失敗，請確認帳號與密碼。
+    &lt;/div&gt;
+    &lt;div th:if=&quot;${param.logout}&quot; role=&quot;status&quot;&gt;
+        你已成功登出。
+    &lt;/div&gt;
+
+    &lt;form th:action=&quot;@{/login}&quot; method=&quot;post&quot;&gt;
+        &lt;p&gt;
+            &lt;label for=&quot;username&quot;&gt;帳號：&lt;/label&gt;
+            &lt;input type=&quot;text&quot; id=&quot;username&quot; name=&quot;username&quot;
+                   autocomplete=&quot;username&quot; required autofocus&gt;
+        &lt;/p&gt;
+        &lt;p&gt;
+            &lt;label for=&quot;password&quot;&gt;密碼：&lt;/label&gt;
+            &lt;input type=&quot;password&quot; id=&quot;password&quot; name=&quot;password&quot;
+                   autocomplete=&quot;current-password&quot; required&gt;
+        &lt;/p&gt;
+        &lt;button type=&quot;submit&quot;&gt;登入&lt;/button&gt;
+    &lt;/form&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></details></div><p class="path">檔案：<code>src/main/java/com/example/demo/config/SecurityConfig.java</code></p><div class="codebox"><details ><summary>替換 securityFilterChain()；保留原本 passwordEncoder() 與 imports</summary><div class="codebar"><span>依標題新增或替換；其餘程式保留</span><button type="button" class="copy" data-code="code-39">複製程式碼</button></div><pre><code id="code-39">@Bean
+public SecurityFilterChain securityFilterChain(HttpSecurity http)
+        throws Exception {
+
+    http
+        .authorizeHttpRequests(auth -&gt; auth
+            // 明確放行登入頁，包含帶有提示參數的登入網址。
+            .requestMatchers(&quot;/login&quot;, &quot;/css/**&quot;).permitAll()
+            .anyRequest().authenticated()
+        )
+        .formLogin(form -&gt; form
+            .loginPage(&quot;/login&quot;)
+            .loginProcessingUrl(&quot;/login&quot;)
+            .defaultSuccessUrl(&quot;/orders&quot;, true)
+            .failureUrl(&quot;/login?error&quot;)
+            .permitAll()
+        )
+        .logout(logout -&gt; logout
+            .logoutSuccessUrl(&quot;/login?logout&quot;)
+            .permitAll()
+        );
+
+    return http.build();
+}</code></pre></details></div><aside class="teacher"><strong>上課怎麼講</strong><p>GET /login 顯示畫面，由 LoginController 處理；POST /login 由 Spring Security 驗證帳密。因此不用自己寫 @PostMapping("/login")。表單 name 必須是 username 與 password，只有 id 不夠。</p></aside><p><code>th:action</code> 的 POST 表單會配合框架加入 CSRF token。登入前也要能載入 CSS，所以必須放行 <code>/css/**</code>。</p><div class="verify"><strong>完成檢查</strong> 未登入開 /orders 會看到自訂頁；正確帳密進入清單；錯誤帳密顯示提示；登出後顯示登出訊息。</div></section><section id="u2-step2" class="lesson"><div class="section-head"><span class="step">第二單元 · Step 2</span><label class="done-label"><input type="checkbox" data-step="u2-step2"> 本節完成</label></div><h2>Hutool 產生圖片，Session 保存答案</h2><p class="lead">Controller 每次請求建立新的 Captcha 物件；不同使用者的答案放在各自的 Session。</p><p class="path">檔案：<code>pom.xml</code></p><div class="codebox"><details open><summary>在 dependencies 內新增；只加入 captcha 模組</summary><div class="codebar"><span>依標題新增或替換；其餘程式保留</span><button type="button" class="copy" data-code="code-40">複製程式碼</button></div><pre><code id="code-40">&lt;dependency&gt;
+    &lt;groupId&gt;cn.hutool&lt;/groupId&gt;
+    &lt;artifactId&gt;hutool-captcha&lt;/artifactId&gt;
+    &lt;version&gt;5.8.48&lt;/version&gt;
+&lt;/dependency&gt;</code></pre></details></div><p>Spring Tools：專案右鍵 → Maven → Update Project → OK。第一次下載依賴需要連網。</p><p class="path">檔案：<code>src/main/java/com/example/demo/controller/CaptchaController.java</code></p><div class="codebox"><details ><summary>新增完整 CaptchaController.java</summary><div class="codebar"><span>依標題新增或替換；其餘程式保留</span><button type="button" class="copy" data-code="code-41">複製程式碼</button></div><pre><code id="code-41">package com.example.demo.controller;
+
+import java.io.IOException;
+
+import org.springframework.http.MediaType;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
+
+import cn.hutool.captcha.CaptchaUtil;
+import cn.hutool.captcha.LineCaptcha;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
+
+@Controller
+public class CaptchaController {
+
+    // 之後驗證時，用相同名稱從 Session 取出答案。
+    public static final String CAPTCHA_SESSION_KEY = &quot;LOGIN_CAPTCHA&quot;;
+
+    @GetMapping(value = &quot;/captcha&quot;, produces = MediaType.IMAGE_PNG_VALUE)
+    public void captcha(
+            HttpSession session,
+            HttpServletResponse response) throws IOException {
+
+        // 1. 產生檢核碼：
+        //    寬 160、高 60、4 個字元、20 條干擾線。
+        LineCaptcha captcha =
+                CaptchaUtil.createLineCaptcha(160, 60, 4, 20);
+
+        // 2. 將答案保存在目前使用者的 Session。
+        session.setAttribute(
+                CAPTCHA_SESSION_KEY,
+                captcha.getCode());
+
+        // 3. 告訴瀏覽器，回應內容是 PNG 圖片。
+        response.setContentType(MediaType.IMAGE_PNG_VALUE);
+
+        // 4. 避免瀏覽器快取舊圖片。
+        response.setHeader(
+                &quot;Cache-Control&quot;,
+                &quot;no-store, no-cache, must-revalidate&quot;);
+        response.setHeader(&quot;Pragma&quot;, &quot;no-cache&quot;);
+        response.setDateHeader(&quot;Expires&quot;, 0);
+
+        // 5. 將圖片直接輸出給瀏覽器。
+        captcha.write(response.getOutputStream());
+    }
+}</code></pre></details></div><p class="path">檔案：<code>src/main/java/com/example/demo/config/SecurityConfig.java</code></p><div class="codebox"><details ><summary>替換原本的公開路徑設定，仍放在 anyRequest() 前</summary><div class="codebar"><span>依標題新增或替換；其餘程式保留</span><button type="button" class="copy" data-code="code-42">複製程式碼</button></div><pre><code id="code-42">.requestMatchers(&quot;/login&quot;, &quot;/css/**&quot;, &quot;/captcha&quot;).permitAll()</code></pre></details></div><aside class="teacher"><strong>上課怎麼講</strong><p>getCode() 取得答案，write() 輸出圖片。答案只保存在伺服器，不另放進 hidden input、JavaScript 或網址。Captcha 物件要在方法內建立，不要放在 Controller 共用欄位。</p></aside><p><code>Cache-Control</code> 與 HTTP <code>Expires</code> 標頭用來避免瀏覽器快取舊圖片，並非檢核碼的倒數期限。圖像套件不會自動替你保存 Session、註冊 Filter 或完成登入驗證。</p><div class="verify"><strong>完成檢查</strong> 未登入直接開 http://localhost:8080/captcha 可看到四字元 PNG；重新整理會重新產生，且不會跳到登入頁。</div></section><section id="u2-step3" class="lesson"><div class="section-head"><span class="step">第二單元 · Step 3</span><label class="done-label"><input type="checkbox" data-step="u2-step3"> 本節完成</label></div><h2>圖片、輸入欄位與「換一張」</h2><p class="lead">圖片會另外發出 GET /captcha；按換圖時更新 src，讓伺服器重新產生答案。</p><p class="path">檔案：<code>src/main/resources/templates/login.html</code></p><div class="codebox"><details ><summary>放在密碼的 p 後面、登入按鈕前面，仍在 form 內</summary><div class="codebar"><span>依標題新增或替換；其餘程式保留</span><button type="button" class="copy" data-code="code-43">複製程式碼</button></div><pre><code id="code-43">&lt;p&gt;
+    &lt;label for=&quot;captcha&quot;&gt;檢核碼：&lt;/label&gt;
+    &lt;input type=&quot;text&quot; id=&quot;captcha&quot; name=&quot;captcha&quot;
+           maxlength=&quot;4&quot; autocomplete=&quot;off&quot; spellcheck=&quot;false&quot; required&gt;
+&lt;/p&gt;
+&lt;p&gt;
+    &lt;img id=&quot;captchaImage&quot; th:src=&quot;@{/captcha}&quot;
+         alt=&quot;登入檢核碼&quot; width=&quot;160&quot; height=&quot;60&quot;&gt;
+    &lt;button type=&quot;button&quot; id=&quot;refreshCaptcha&quot;&gt;換一張&lt;/button&gt;
+&lt;/p&gt;</code></pre></details></div><div class="codebox"><details ><summary>新增在 &lt;/body&gt; 前面</summary><div class="codebar"><span>依標題新增或替換；其餘程式保留</span><button type="button" class="copy" data-code="code-44">複製程式碼</button></div><pre><code id="code-44">&lt;script&gt;
+        const captchaImage = document.getElementById(&quot;captchaImage&quot;);
+        const captchaInput = document.getElementById(&quot;captcha&quot;);
+        const refreshButton = document.getElementById(&quot;refreshCaptcha&quot;);
+
+        refreshButton.addEventListener(&quot;click&quot;, function () {
+
+            // 保留圖片原本的網址，也支援專案設定 context path。
+            const url = new URL(captchaImage.src);
+
+            // 每次換一個網址參數，讓瀏覽器重新請求圖片。
+            url.searchParams.set(&quot;t&quot;, Date.now());
+
+            captchaImage.src = url.toString();
+
+            // 圖片更新後，先清除舊輸入。
+            captchaInput.value = &quot;&quot;;
+            captchaInput.focus();
+        });
+    &lt;/script&gt;</code></pre></details></div><aside class="teacher"><strong>上課怎麼講</strong><p>換圖按鈕一定要 type="button"，避免意外送出表單。new URL(captchaImage.src) 保留原本路徑與 context path；t 只是讓網址改變，並不是答案。JavaScript 不負責比對檢核碼。</p></aside><p><code>name="captcha"</code> 是後端取參數的名稱；<code>id="captcha"</code> 給 label 與 JavaScript 使用。不同分頁可能共用 Session，最後一次取得的圖片才對應目前保存的答案。</p><div class="verify"><strong>完成檢查</strong> 登入頁能顯示圖片；換圖不會送出表單，且清空輸入、移回焦點。本步只有畫面與必填檢查，還沒加入後端檢核碼驗證。</div></section><section id="u2-step4" class="lesson"><div class="section-head"><span class="step">第二單元 · Step 4</span><label class="done-label"><input type="checkbox" data-step="u2-step4"> 本節完成</label></div><h2>登入前加入 CaptchaFilter</h2><p class="lead">只攔截 POST /login。檢核碼通過後，才讓後面的 UsernamePasswordAuthenticationFilter 驗證帳密。</p><p class="path">檔案：<code>src/main/java/com/example/demo/filter/CaptchaFilter.java</code></p><div class="codebox"><details ><summary>新增完整 CaptchaFilter.java：本步先完成基本比對</summary><div class="codebar"><span>依標題新增或替換；其餘程式保留</span><button type="button" class="copy" data-code="code-45">複製程式碼</button></div><pre><code id="code-45">package com.example.demo.filter;
+
+import java.io.IOException;
+
+import org.springframework.web.filter.OncePerRequestFilter;
+
+import com.example.demo.controller.CaptchaController;
+
+import jakarta.servlet.FilterChain;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
+
+public class CaptchaFilter extends OncePerRequestFilter {
+
+    @Override
+    protected void doFilterInternal(
+            HttpServletRequest request,
+            HttpServletResponse response,
+            FilterChain filterChain)
+            throws ServletException, IOException {
+
+        // 1. 只檢查送出登入表單的 POST /login。
+        boolean loginRequest =
+                &quot;POST&quot;.equalsIgnoreCase(request.getMethod())
+                &amp;&amp; &quot;/login&quot;.equals(request.getServletPath());
+
+        if (!loginRequest) {
+            filterChain.doFilter(request, response);
+            return;
+        }
+
+        // 2. 取得既有 Session；沒有就回傳 null，不建立新的。
+        HttpSession session = request.getSession(false);
+
+        // 3. 取得伺服器保存的正確答案。
+
+
+        String expectedCode = session == null
+                ? null
+                : (String) session.getAttribute(
+                        CaptchaController.CAPTCHA_SESSION_KEY);
+
+        // 4. 取得使用者在表單輸入的檢核碼。
+        String inputCode = request.getParameter(&quot;captcha&quot;);
+
+        // 5. 沒有答案、沒有輸入，或比對錯誤，都拒絕登入。
+        //    本課程採不分大小寫，並移除輸入前後空白。
+        if (expectedCode == null
+                || inputCode == null
+                || !expectedCode.equalsIgnoreCase(inputCode.trim())) {
+
+            response.sendRedirect(
+                    request.getContextPath() + &quot;/login?captchaError&quot;);
+
+            // 必須停止，不能繼續往下驗證帳密。
+            return;
+        }
+
+        // 6. 檢核碼正確，交給後面的 Spring Security 驗證帳密。
+        filterChain.doFilter(request, response);
+    }
+}</code></pre></details></div><p class="path">檔案：<code>src/main/java/com/example/demo/config/SecurityConfig.java</code></p><div class="codebox"><details ><summary>新增兩個 imports</summary><div class="codebar"><span>依標題新增或替換；其餘程式保留</span><button type="button" class="copy" data-code="code-46">複製程式碼</button></div><pre><code id="code-46">import com.example.demo.filter.CaptchaFilter;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;</code></pre></details></div><div class="codebox"><details ><summary>放在 return http.build(); 前面</summary><div class="codebar"><span>依標題新增或替換；其餘程式保留</span><button type="button" class="copy" data-code="code-47">複製程式碼</button></div><pre><code id="code-47">http.addFilterBefore(
+        new CaptchaFilter(),
+        UsernamePasswordAuthenticationFilter.class);</code></pre></details></div><p class="path">檔案：<code>src/main/resources/templates/login.html</code></p><div class="codebox"><details ><summary>在 h1 後新增，原本 param.error 與 param.logout 保留</summary><div class="codebar"><span>依標題新增或替換；其餘程式保留</span><button type="button" class="copy" data-code="code-48">複製程式碼</button></div><pre><code id="code-48">&lt;div th:if=&quot;${param.captchaError}&quot; role=&quot;alert&quot;&gt;
+    檢核碼錯誤或不存在，請依照新圖片重新輸入。
+&lt;/div&gt;</code></pre></details></div><aside class="teacher"><strong>上課怎麼講</strong><p>filterChain.doFilter() 是放行到下一道關卡。檢核碼失敗後 sendRedirect 加 return，才不會繼續驗證帳密。這個 Filter 不加 @Component，也不另宣告成 Filter Bean；直接 new 後加入 Security Chain，避免額外的容器註冊影響執行順序。</p></aside><div class="teacher"><strong>這次實作遇到的問題：錯誤提示被吃掉</strong><p>若網址先到 /login?captchaError，接著又變成 /login，代表錯誤提示網址再次被登入保護攔下。本教材已將修正提前放入 Step 1、2，請確認以下設定仍存在：</p><div class="codebox"><details ><summary>必要設定：依路徑放行 /login，包含提示參數</summary><div class="codebar"><span>依標題新增或替換；其餘程式保留</span><button type="button" class="copy" data-code="code-49">複製程式碼</button></div><pre><code id="code-49">.requestMatchers(&quot;/login&quot;, &quot;/css/**&quot;, &quot;/captcha&quot;).permitAll()</code></pre></details></div><p>不能只依賴 formLogin().permitAll() 涵蓋自訂的 captchaError 網址。明確放行登入路徑不會跳過 CaptchaFilter 或帳密驗證。</p></div><table><thead><tr><th>結果</th><th>網址</th><th>處理者</th></tr></thead><tbody><tr><td>檢核碼錯誤</td><td>/login?captchaError</td><td>CaptchaFilter</td></tr><tr><td>帳密驗證失敗</td><td>/login?error</td><td>Spring Security</td></tr><tr><td>登入成功</td><td>/orders</td><td>登入成功處理</td></tr></tbody></table><div class="verify"><strong>完成檢查</strong> 正確帳密＋錯誤檢核碼應被拒絕；正確檢核碼＋錯誤帳密顯示帳密錯誤；兩者正確才能登入。</div></section><section id="u2-step5" class="lesson"><div class="section-head"><span class="step">第二單元 · Step 5</span><label class="done-label"><input type="checkbox" data-step="u2-step5"> 本節完成</label></div><h2>每次登入嘗試後作廢，不加倒數時效</h2><p class="lead">取出答案後立刻移除；這次仍可用區域變數比對，下次請求則無法再次讀取同一份答案。</p><p class="path">檔案：<code>src/main/java/com/example/demo/filter/CaptchaFilter.java</code></p><div class="codebox"><details ><summary>替換完整 CaptchaFilter.java：本單元最終版本</summary><div class="codebar"><span>依標題新增或替換；其餘程式保留</span><button type="button" class="copy" data-code="code-50">複製程式碼</button></div><pre><code id="code-50">package com.example.demo.filter;
+
+import java.io.IOException;
+
+import org.springframework.web.filter.OncePerRequestFilter;
+
+import com.example.demo.controller.CaptchaController;
+
+import jakarta.servlet.FilterChain;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
+
+public class CaptchaFilter extends OncePerRequestFilter {
+
+    @Override
+    protected void doFilterInternal(
+            HttpServletRequest request,
+            HttpServletResponse response,
+            FilterChain filterChain)
+            throws ServletException, IOException {
+
+        // 1. 只檢查送出登入表單的 POST /login。
+        boolean loginRequest =
+                &quot;POST&quot;.equalsIgnoreCase(request.getMethod())
+                &amp;&amp; &quot;/login&quot;.equals(request.getServletPath());
+
+        if (!loginRequest) {
+            filterChain.doFilter(request, response);
+            return;
+        }
+
+        // 2. 取得既有 Session；沒有就回傳 null，不建立新的。
+        HttpSession session = request.getSession(false);
+
+        // 3. 取得伺服器保存的正確答案。
+
+
+        String expectedCode = null;
+
+        if (session != null) {
+            // 取出與移除一起完成，避免同時送出的請求重複使用。
+            synchronized (session) {
+                expectedCode = (String) session.getAttribute(
+                        CaptchaController.CAPTCHA_SESSION_KEY);
+
+                // 每次登入嘗試後，這份檢核碼就作廢。
+                session.removeAttribute(
+                        CaptchaController.CAPTCHA_SESSION_KEY);
+            }
+        }
+
+        // 4. 取得使用者在表單輸入的檢核碼。
+        String inputCode = request.getParameter(&quot;captcha&quot;);
+
+        // 5. 沒有答案、沒有輸入，或比對錯誤，都拒絕登入。
+        //    本課程採不分大小寫，並移除輸入前後空白。
+        if (expectedCode == null
+                || inputCode == null
+                || !expectedCode.equalsIgnoreCase(inputCode.trim())) {
+
+            response.sendRedirect(
+                    request.getContextPath() + &quot;/login?captchaError&quot;);
+
+            // 必須停止，不能繼續往下驗證帳密。
+            return;
+        }
+
+        // 6. 檢核碼正確，交給後面的 Spring Security 驗證帳密。
+        filterChain.doFilter(request, response);
+    }
+}</code></pre></details></div><p class="path">檔案：<code>src/main/resources/templates/login.html</code></p><div class="codebox"><details ><summary>把 captchaError 的提示改成這段</summary><div class="codebar"><span>依標題新增或替換；其餘程式保留</span><button type="button" class="copy" data-code="code-51">複製程式碼</button></div><pre><code id="code-51">&lt;div th:if=&quot;${param.captchaError}&quot; role=&quot;alert&quot;&gt;
+    檢核碼錯誤或已失效，請依照新圖片重新輸入。
+&lt;/div&gt;</code></pre></details></div><div class="codebox"><details ><summary>最後對照：完整 login.html</summary><div class="codebar"><span>依標題新增或替換；其餘程式保留</span><button type="button" class="copy" data-code="code-52">複製程式碼</button></div><pre><code id="code-52">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;zh-Hant&quot; xmlns:th=&quot;http://www.thymeleaf.org&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+    &lt;title&gt;登入訂單系統&lt;/title&gt;
+    &lt;link rel=&quot;stylesheet&quot; th:href=&quot;@{/css/orders.css}&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;登入訂單系統&lt;/h1&gt;
+
+
+
+    &lt;div th:if=&quot;${param.captchaError}&quot; role=&quot;alert&quot;&gt;
+        檢核碼錯誤或已失效，請依照新圖片重新輸入。
+    &lt;/div&gt;
+
+    &lt;div th:if=&quot;${param.error}&quot; role=&quot;alert&quot;&gt;
+        登入失敗，請確認帳號與密碼。
+    &lt;/div&gt;
+
+    &lt;div th:if=&quot;${param.logout}&quot; role=&quot;status&quot;&gt;
+        你已成功登出。
+    &lt;/div&gt;
+
+    &lt;form th:action=&quot;@{/login}&quot; method=&quot;post&quot;&gt;
+        &lt;p&gt;
+            &lt;label for=&quot;username&quot;&gt;帳號：&lt;/label&gt;
+            &lt;input type=&quot;text&quot;
+                   id=&quot;username&quot;
+                   name=&quot;username&quot;
+                   autocomplete=&quot;username&quot;
+                   required
+                   autofocus&gt;
+        &lt;/p&gt;
+
+        &lt;p&gt;
+            &lt;label for=&quot;password&quot;&gt;密碼：&lt;/label&gt;
+            &lt;input type=&quot;password&quot;
+                   id=&quot;password&quot;
+                   name=&quot;password&quot;
+                   autocomplete=&quot;current-password&quot;
+                   required&gt;
+        &lt;/p&gt;
+
+        &lt;p&gt;
+            &lt;label for=&quot;captcha&quot;&gt;檢核碼：&lt;/label&gt;
+            &lt;input type=&quot;text&quot;
+                   id=&quot;captcha&quot;
+                   name=&quot;captcha&quot;
+                   maxlength=&quot;4&quot;
+                   autocomplete=&quot;off&quot;
+                   spellcheck=&quot;false&quot;
+                   required&gt;
+        &lt;/p&gt;
+
+        &lt;p&gt;
+            &lt;img id=&quot;captchaImage&quot;
+                 th:src=&quot;@{/captcha}&quot;
+                 alt=&quot;登入檢核碼&quot;
+                 width=&quot;160&quot;
+                 height=&quot;60&quot;&gt;
+
+            &lt;button type=&quot;button&quot; id=&quot;refreshCaptcha&quot;&gt;
+                換一張
+            &lt;/button&gt;
+        &lt;/p&gt;
+
+        &lt;button type=&quot;submit&quot;&gt;登入&lt;/button&gt;
+    &lt;/form&gt;
+
+    &lt;script&gt;
+        const captchaImage = document.getElementById(&quot;captchaImage&quot;);
+        const captchaInput = document.getElementById(&quot;captcha&quot;);
+        const refreshButton = document.getElementById(&quot;refreshCaptcha&quot;);
+
+        refreshButton.addEventListener(&quot;click&quot;, function () {
+
+            // 保留圖片原本的網址，也支援專案設定 context path。
+            const url = new URL(captchaImage.src);
+
+            // 每次換一個網址參數，讓瀏覽器重新請求圖片。
+            url.searchParams.set(&quot;t&quot;, Date.now());
+
+            captchaImage.src = url.toString();
+
+            // 圖片更新後，先清除舊輸入。
+            captchaInput.value = &quot;&quot;;
+            captchaInput.focus();
+        });
+    &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></details></div><aside class="teacher"><strong>上課怎麼講</strong><p>removeAttribute 只移除 LOGIN_CAPTCHA，不會清掉整個 Session，也不會刪掉 CSRF token。取出與移除放進 synchronized(session)，讓本機教學程式對同一個 Session 的兩個登入請求依序執行。</p></aside><p>本步不修改 CaptchaController、不新增到期時間。檢核碼沒有獨立倒數期限；換圖會取代答案，登入嘗試會消耗答案，Session 結束也會讓答案消失。錯誤返回登入頁後，圖片會再載入，所以 Session 出現新的答案是正常的。</p><div class="verify"><strong>完成檢查</strong> 在 String inputCode = request.getParameter("captcha"); 設中斷點：expectedCode 還有答案，但 session.getAttribute("LOGIN_CAPTCHA") 已是 null。</div></section><section id="u2-step6" class="lesson"><div class="section-head"><span class="step">第二單元 · Step 6</span><label class="done-label"><input type="checkbox" data-step="u2-step6"> 本節完成</label></div><h2>整體驗收與白板講解</h2><p class="lead">先登出再測試；每次失敗返回頁面後，依照最新圖片重新輸入。此表不含過期測試。</p><table><thead><tr><th>完成</th><th>操作</th><th>預期結果</th></tr></thead><tbody><tr><td><input type="checkbox" data-check="u2-verify-0" aria-label="第二單元驗收：未登入開 /orders"></td><td>未登入開 /orders</td><td>導向自訂登入頁，CSS 與圖片正常載入</td></tr><tr><td><input type="checkbox" data-check="u2-verify-1" aria-label="第二單元驗收：按「換一張」"></td><td>按「換一張」</td><td>重新取得圖片、清空輸入、聚焦欄位，不送出登入</td></tr><tr><td><input type="checkbox" data-check="u2-verify-2" aria-label="第二單元驗收：正確帳密＋錯誤檢核碼"></td><td>正確帳密＋錯誤檢核碼</td><td>/login?captchaError，顯示檢核碼錯誤</td></tr><tr><td><input type="checkbox" data-check="u2-verify-3" aria-label="第二單元驗收：錯誤帳密＋正確檢核碼"></td><td>錯誤帳密＋正確檢核碼</td><td>/login?error，顯示帳密錯誤</td></tr><tr><td><input type="checkbox" data-check="u2-verify-4" aria-label="第二單元驗收：正確帳密＋正確檢核碼"></td><td>正確帳密＋正確檢核碼</td><td>進入 /orders，第一單元的訂單權限仍正常</td></tr><tr><td><input type="checkbox" data-check="u2-verify-5" aria-label="第二單元驗收：改變正確檢核碼英文字母的大小寫"></td><td>改變正確檢核碼英文字母的大小寫</td><td>仍能通過檢核碼比對</td></tr><tr><td><input type="checkbox" data-check="u2-verify-6" aria-label="第二單元驗收：換一張後，輸入與新圖片不同的舊碼"></td><td>換一張後，輸入與新圖片不同的舊碼</td><td>被檢核碼 Filter 拒絕</td></tr><tr><td><input type="checkbox" data-check="u2-verify-7" aria-label="第二單元驗收：Debug 停在取得 inputCode 的那一行"></td><td>Debug 停在取得 inputCode 的那一行</td><td>區域變數有答案；Session 的 LOGIN_CAPTCHA 已被移除</td></tr><tr><td><input type="checkbox" data-check="u2-verify-8" aria-label="第二單元驗收：登入成功後按登出"></td><td>登入成功後按登出</td><td>回到自訂登入頁，顯示登出訊息</td></tr><tr><td><input type="checkbox" data-check="u2-verify-9" aria-label="第二單元驗收：直接開 /login?captchaError"></td><td>直接開 /login?captchaError</td><td>保留查詢參數並顯示錯誤提示，不再被導回純 /login</td></tr></tbody></table><h3>給學生的白板流程</h3><div class="codebox"><details open><summary>認識請求順序；這是說明用流程，不是程式碼</summary><div class="codebar"><span>依標題新增或替換；其餘程式保留</span><button type="button" class="copy" data-code="code-53">複製程式碼</button></div><pre><code id="code-53">GET /login → 顯示 login.html
+                  ↓ 圖片另外發出請求
+GET /captcha → Hutool 產生圖片，答案存入 Session
+
+POST /login
+    ↓
+CSRF 檢查
+    ↓
+CaptchaFilter：取出答案 → 從 Session 移除 → 比對
+    ├─ 不通過 → /login?captchaError
+    └─ 通過 → UsernamePasswordAuthenticationFilter
+                  ↓
+              驗證帳號與密碼
+                  ├─ 不通過 → /login?error
+                  └─ 通過 → /orders</code></pre></details></div><aside class="teacher"><strong>上課怎麼講</strong><p>檢核碼處理在 Filter 階段；不會交給第一單元 MVC 的 GlobalExceptionHandler。檢核碼失敗這裡採重導向，HTTP 會先回 302，再 GET 登入頁得到 200，不是第一單元的訂單授權 403。CSRF 不通過則可能更早就被拒絕。</p></aside><div class="codebox"><details ><summary>僅檢查正式程式編譯，不執行寫入資料庫的教學測試</summary><div class="codebar"><span>依標題新增或替換；其餘程式保留</span><button type="button" class="copy" data-code="code-54">複製程式碼</button></div><pre><code id="code-54">mvn -o -DskipTests compile</code></pre></details></div><p>首次尚未下載 Hutool 時，需要連網更新 Maven 或移除 -o。編譯不能取代瀏覽器驗收；required 也不能取代後端檢查。</p><h3>請學生回答</h3><ol><li>為什麼 GET /login 有 Controller，而 POST /login 不需要自己寫 Controller？</li><li>為什麼未登入也能使用 Session 保存檢核碼？</li><li>name="captcha" 與 id="captcha" 分別給誰使用？</li><li>為什麼驗證失敗後一定要 return？</li><li>為什麼比對前移除 Session 答案，這次仍然能完成比對？</li></ol><h3>官方參考</h3><ul><li><a href="https://doc.hutool.cn/pages/captcha/">Hutool 圖片檢核碼</a></li><li><a href="https://central.sonatype.com/artifact/cn.hutool/hutool-captcha/5.8.48">Hutool Captcha 5.8.48</a></li><li><a href="https://docs.spring.io/spring-security/reference/servlet/authentication/passwords/form.html">Spring Security 自訂表單登入</a></li><li><a href="https://docs.spring.io/spring-security/reference/servlet/architecture.html">Spring Security Filter 架構</a></li></ul></section><footer>Spring Security × JPA 訂單系統 · 更新於 2026-12-15 · 第一單元＋第二單元 · 此頁為教學文件，不會送出訂單或修改資料庫。</footer></main></div><script>
+const storageKey='spring-security-classroom-v1';
+let saved={};try{saved=JSON.parse(localStorage.getItem(storageKey)||'{}')||{};}catch(e){}
+const boxes=[...document.querySelectorAll('input[type=checkbox]')];
+function report(){const steps=[...document.querySelectorAll('[data-step]')];const done=steps.filter(x=>x.checked).length;document.getElementById('progressText').textContent=`已完成 ${done} / ${steps.length} 節`;document.getElementById('progressBar').style.width=`${done/steps.length*100}%`;}
+boxes.forEach(box=>{const key=box.dataset.step||box.dataset.check;box.checked=!!saved[key];box.addEventListener('change',()=>{saved[key]=box.checked;try{localStorage.setItem(storageKey,JSON.stringify(saved));}catch(e){}report();});});report();
+const status=document.getElementById('status');
+
+// 版本由 HTML 固定指定，不讀取網址參數。此功能是前端操作限制。
+const copyCodeEnabled = document.documentElement.dataset.codeCopy === 'enabled';
+document.querySelectorAll('.copy').forEach(button => {
+    button.disabled = !copyCodeEnabled;
+    button.setAttribute('aria-hidden', String(!copyCodeEnabled));
+});
+
+function isCodeTarget(target) {
+    const element = target instanceof Element ? target : target?.parentElement;
+    return !!element?.closest('pre, code');
+}
+
+// 一般說明文字仍可選取；只限制程式碼的圈選與拖曳。
+['selectstart', 'dragstart'].forEach(eventName => {
+    document.addEventListener(eventName, event => {
+        if (!copyCodeEnabled && isCodeTarget(event.target)) event.preventDefault();
+    });
+});
+
+// 涵蓋 Ctrl+A 等跨區選取，避免複製操作帶出程式碼。
+['copy', 'cut'].forEach(eventName => {
+    document.addEventListener(eventName, event => {
+        if (copyCodeEnabled) return;
+        const selection = window.getSelection();
+        const codes = [...document.querySelectorAll('code')];
+        let includesCode = isCodeTarget(event.target);
+        if (selection) {
+            for (let i = 0; i < selection.rangeCount && !includesCode; i++) {
+                const range = selection.getRangeAt(i);
+                includesCode = codes.some(code => range.intersectsNode(code));
+            }
+        }
+        if (includesCode) {
+            event.preventDefault();
+            if (event.clipboardData) event.clipboardData.setData('text/plain', '');
+            status.textContent = '學生版程式碼僅供閱讀，未開放圈選與複製。';
+        }
+    });
+});
+
+document.querySelectorAll('.copy').forEach(button=>button.addEventListener('click',async()=>{if (!copyCodeEnabled) return;const text=document.getElementById(button.dataset.code).textContent;let ok=false;try{await navigator.clipboard.writeText(text);ok=true;}catch(e){const temp=document.createElement('textarea');temp.value=text;temp.style.position='fixed';temp.style.top='0';temp.style.left='-9999px';document.body.append(temp);temp.select();try{ok=document.execCommand('copy');}catch(e){}temp.remove();button.focus();}button.textContent=ok?'已複製 ✓':'請手動選取複製';status.textContent=ok?'程式碼已複製。':'瀏覽器未允許複製，請選取程式碼後按 Ctrl+C。';setTimeout(()=>button.textContent='複製程式碼',2200);}));
+document.getElementById('expand').addEventListener('click',()=>document.querySelectorAll('details').forEach(x=>x.open=true));
+document.getElementById('collapse').addEventListener('click',()=>document.querySelectorAll('details').forEach(x=>x.open=false));
+document.getElementById('reset').addEventListener('click',()=>{if(!confirm('清除本頁的教學進度勾選？'))return;boxes.forEach(x=>x.checked=false);saved={};try{localStorage.removeItem(storageKey);}catch(e){}report();status.textContent='已清除教學進度。';});
+let printState=[];window.addEventListener('beforeprint',()=>{printState=[...document.querySelectorAll('details')].map(x=>x.open);document.querySelectorAll('details').forEach(x=>x.open=true);});window.addEventListener('afterprint',()=>document.querySelectorAll('details').forEach((x,i)=>x.open=printState[i]??false));document.getElementById('print').addEventListener('click',()=>window.print());
+if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){document.querySelectorAll('nav a').forEach(a=>{const current=a.hash==='#'+entry.target.id;a.classList.toggle('active',current);if(current)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});}});},{rootMargin:'-5% 0px -70% 0px'});document.querySelectorAll('section').forEach(x=>observer.observe(x));}
+</script></body></html>
