@@ -18,6 +18,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.JoinTable;
 import jakarta.persistence.ManyToMany;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
@@ -79,6 +80,13 @@ public class Order {
 	
 	@OneToOne(mappedBy = "order")
 	private Invoice invoice;
+	
+	// 多張訂單可以屬於同一個使用者
+	@ManyToOne
+	@JoinTable(name = "user_order", 
+			   joinColumns = @JoinColumn(name = "order_id", unique = true, nullable = false),
+			   inverseJoinColumns = @JoinColumn(name = "user_id", nullable = false))
+	private User user;
 	
 	// 新增入口: 保證雙向同步
 	public void addItem(OrderItem item) {
