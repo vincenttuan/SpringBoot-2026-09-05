@@ -17,11 +17,13 @@ import com.example.demo.model.OrderItem;
 import com.example.demo.model.OrderStatus;
 import com.example.demo.model.Product;
 import com.example.demo.model.Staff;
+import com.example.demo.model.User;
 import com.example.demo.repository.InvoiceRepository;
 import com.example.demo.repository.OrderItemRepository;
 import com.example.demo.repository.OrderRepository;
 import com.example.demo.repository.ProductRepository;
 import com.example.demo.repository.StaffRepository;
+import com.example.demo.repository.UserRepository;
 
 /**
  * 訂單核心業務邏輯服務類別。
@@ -47,6 +49,9 @@ public class OrderService {
 	@Autowired
 	private OrderItemRepository orderItemRepository;
 
+	@Autowired
+	private UserRepository userRepository;
+	
 	// 查詢所有訂單
 	public List<OrderDto> findAll() {
 		return orderRepository.findAll().stream().map(this::toOrderDto).toList();
@@ -71,8 +76,13 @@ public class OrderService {
 	}
 	
 	// 建立訂單
-	public Integer create() {
+	public Integer create(String username) {
+		// 根據 username 找 User 物件
+		User user = userRepository.findByUsername(username).orElseThrow(() -> new IllegalStateException("查無使用者"));
+		
 		Order order = new Order(); // 新的空訂單(未進資料庫), 無 id
+		order.setUser(user); // 在新的空訂單中設定使用者
+		
 		Order savedOrder = orderRepository.save(order); // 存入資料庫並得到已經在資料庫儲存好的訂單, 有 id
 		return savedOrder.getId();
 	}
