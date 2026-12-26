@@ -90,6 +90,7 @@ public class OrderController {
 		// 驗證資料
 		if(bindingResult.hasErrors()) {
 			prepareDetailModel(orderId, model);
+			model.addAttribute("anchor", "add-item-section");
 			return "detail";
 		}
 		
@@ -110,6 +111,7 @@ public class OrderController {
 		// 驗證資料
 		if(bindingResult.hasErrors()) {
 			prepareDetailModel(orderId, model);
+			model.addAttribute("anchor", "add-staff-section");
 			return "detail";
 		}
 		
