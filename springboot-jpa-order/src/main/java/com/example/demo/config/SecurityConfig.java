@@ -2,10 +2,12 @@ package com.example.demo.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.servlet.util.matcher.PathPatternRequestMatcher;
 
 @Configuration // 告訴 Spring 說這是一張系統設定清單
 public class SecurityConfig {
@@ -46,8 +48,11 @@ public class SecurityConfig {
 				.permitAll());
 				
 		
-		// 4.登出位置
-		http.logout(logout -> logout.logoutSuccessUrl("/login?logout").permitAll());
+		// 4.登出位置(同時支援 GET 與 POST 的請求)
+		http.logout(logout -> logout
+				.logoutRequestMatcher(PathPatternRequestMatcher.withDefaults().matcher(HttpMethod.GET, "/logout"))
+				.logoutSuccessUrl("/login?logout")
+				.permitAll());
 		
 		return http.build();
 	}
