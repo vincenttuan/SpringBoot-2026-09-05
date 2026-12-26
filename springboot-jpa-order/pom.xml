@@ -31,6 +31,13 @@
 	</properties>
 	<dependencies>
 		
+		<!-- 圖片檢核碼 -->
+		<dependency>
+		    <groupId>cn.hutool</groupId>
+		    <artifactId>hutool-captcha</artifactId>
+		    <version>5.8.48</version>
+		</dependency>
+		
 		<!-- Spring Security -->
 		<dependency>
 		    <groupId>org.springframework.boot</groupId>
