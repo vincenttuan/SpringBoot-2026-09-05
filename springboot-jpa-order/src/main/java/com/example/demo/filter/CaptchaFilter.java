@@ -32,10 +32,7 @@ public class CaptchaFilter extends OncePerRequestFilter {
         HttpSession session = request.getSession(false);
 
         // 3. 取得伺服器保存的正確答案。
-        String expectedCode = session == null
-                ? null
-                : (String) session.getAttribute(
-                        CaptchaController.CAPTCHA_SESSION_KEY);
+        String expectedCode = (session == null) ? null : (String) session.getAttribute(CaptchaController.CAPTCHA_SESSION_KEY);
 		
         // 4. 取得使用者在表單輸入的檢核碼。
         String inputCode = request.getParameter("captcha");
