@@ -3,6 +3,7 @@
 	<head>
 		<meta charset="UTF-8">
 		<title>Login 登入</title>
+		<link rel="stylesheet" th:href="@{/css/orders.css}">
 	</head>
 	<body>
 		<h1>登入訂單系統</h1>
@@ -19,7 +20,6 @@
 			您已登出系統
 		</div>
 		
-		<p />
 		<form th:action="@{/login}" method="post">
 			
 			帳號: <input type="text" id="username" name="username" required /><p />
