@@ -107,6 +107,7 @@ public class OrderController {
 						   BindingResult bindingResult, 
 						   Model model) {
 		
+		// 驗證資料
 		if(bindingResult.hasErrors()) {
 			prepareDetailModel(orderId, model);
 			return "detail";
@@ -121,7 +122,17 @@ public class OrderController {
 	
 	// 結帳 | POST | /orders/{orderId}/checkout
 	@PostMapping("/{orderId}/checkout")
-	public String checkout(@PathVariable Integer orderId) {
+	public String checkout(@PathVariable Integer orderId, 
+						   @Valid CheckoutForm checkoutForm, 
+						   BindingResult bindingResult,
+						   Model model) {
+		
+		// 驗證資料
+		if(bindingResult.hasErrors()) {
+			prepareDetailModel(orderId, model);
+			return "detail";
+		}
+		
 		// 結帳
 		orderService.checkout(orderId);
 		
@@ -151,7 +162,18 @@ public class OrderController {
 	
 	// 修改數量 | PATCH | /orders/{orderId}/items/{itemId}/update
 	@PatchMapping("/{orderId}/items/{itemId}/update")
-	public String updateQty(@PathVariable Integer orderId, @PathVariable Integer itemId, QuantityForm quantityForm) {
+	public String updateQty(@PathVariable Integer orderId, 
+							@PathVariable Integer itemId, 
+							@Valid QuantityForm quantityForm,
+							BindingResult bindingResult,
+							Model model) {
+		
+		// 驗證資料
+		if(bindingResult.hasErrors()) {
+			prepareDetailModel(orderId, model);
+			return "detail";
+		}
+		
 		// 修改數量
 		orderService.updateQuantity(orderId, itemId, quantityForm);
 		
