@@ -122,8 +122,8 @@
 		
 		<!-- 驗證失敗返回時, 自動捲到對應的錨點 -->
 		<script>
-			document.addEventListsner("DOMContentLoaded", function() {
-				const targetId = /*[[${anchor}]]*/'';
+			document.addEventListener("DOMContentLoaded", function() {
+				const targetId = '[[${anchor}]]';
 				const element = document.getElementById(targetId);
 				if(element) {
 					element.scrollIntoView({behavior: 'smooth', block: 'center'});
