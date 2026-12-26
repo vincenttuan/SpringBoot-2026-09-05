@@ -20,6 +20,10 @@
 			您已登出系統
 		</div>
 		
+		<div th:if="${param.captchaError}">
+			驗證碼錯誤或失效
+		</div>
+		
 		<form th:action="@{/login}" method="post">
 			
 			帳號: <input type="text" id="username" name="username" required /><p />
