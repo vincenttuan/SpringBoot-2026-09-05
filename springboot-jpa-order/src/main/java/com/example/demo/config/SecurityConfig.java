@@ -32,7 +32,7 @@ public class SecurityConfig {
 		// 2.其他任何請求都要驗證
 		http.authorizeHttpRequests(auth -> auth
 										// 設定不需要驗證的路徑, "/" 表示首頁
-										.requestMatchers("/", "/docs/**", "/css/**", "/login").permitAll()
+										.requestMatchers("/", "/docs/**", "/css/**", "/login", "/captcha").permitAll()
 										// 其他任何請求都要驗證
 										.anyRequest().authenticated());
 		
