@@ -24,6 +24,9 @@ public class SecurityConfig {
 	// 本方法會產生 SecurityFilterChain 這套過濾器鏈給 SpringSecurity 取用
 	@Bean
 	public SecurityFilterChain securityFilterChain(HttpSecurity http) {
+		// 關閉 csrf
+		//http.csrf(csrf -> csrf.disable());
+		
 		// 條件
 		// 1.設定不需要驗證的路徑, "/" 表示首頁
 		// 2.其他任何請求都要驗證
@@ -48,9 +51,10 @@ public class SecurityConfig {
 				.permitAll());
 				
 		
-		// 4.登出位置(同時支援 GET 與 POST 的請求)
+		// 4.登出位置
 		http.logout(logout -> logout
-				.logoutRequestMatcher(PathPatternRequestMatcher.withDefaults().matcher(HttpMethod.GET, "/logout"))
+				// 支援 GET 的請求, 但是就沒有 CSRF 的保護
+				//.logoutRequestMatcher(PathPatternRequestMatcher.withDefaults().matcher(HttpMethod.GET, "/logout"))
 				.logoutSuccessUrl("/login?logout")
 				.permitAll());
 		
