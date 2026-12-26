@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 import com.example.demo.dto.OrderDto;
+import com.example.demo.form.CheckoutForm;
 import com.example.demo.form.OrderItemForm;
 import com.example.demo.form.QuantityForm;
 import com.example.demo.form.StaffForm;
@@ -61,11 +62,8 @@ public class OrderController {
 	// 詳細 | GET | /orders/{orderId}
 	@GetMapping("/{orderId}")
 	public String orderDetail(@PathVariable Integer orderId, Model model) {
-		
-		OrderDto orderDto = orderService.findById(orderId);
-		
-		// 將資料送給前端
-		model.addAttribute("order", orderDto);
+		// 將需要預備的資料給 model
+		prepareDetailModel(orderId, model);
 		return "detail";
 	}
 	
@@ -91,11 +89,7 @@ public class OrderController {
 		
 		// 驗證資料
 		if(bindingResult.hasErrors()) {
-			
-			OrderDto orderDto = orderService.findById(orderId);
-			// 將資料送給前端
-			model.addAttribute("order", orderDto);
-			
+			prepareDetailModel(orderId, model);
 			return "detail";
 		}
 		
@@ -108,7 +102,16 @@ public class OrderController {
 	
 	// 加入處理人員 | POST | /orders/{orderId}/staffs
 	@PostMapping("/{orderId}/staffs")
-	public String addStaff(@PathVariable Integer orderId, StaffForm staffForm) {
+	public String addStaff(@PathVariable Integer orderId, 
+						   @Valid StaffForm staffForm, 
+						   BindingResult bindingResult, 
+						   Model model) {
+		
+		if(bindingResult.hasErrors()) {
+			prepareDetailModel(orderId, model);
+			return "detail";
+		}
+		
 		// 加入處理人員
 		orderService.addStaff(orderId, staffForm);
 		
@@ -154,6 +157,28 @@ public class OrderController {
 		
 		// 修改數量成功, 返回到 detail.html 頁面	
 		return "redirect:/orders/" + orderId;
+	}
+	
+	// 統一準備 detail.html 所需用的訂單資料與表單預設物件
+	private void prepareDetailModel(Integer orderId, Model model) {
+		OrderDto orderDto = orderService.findById(orderId);
+		model.addAttribute("order", orderDto);
+		
+		if(!model.containsAttribute("orderItemForm")) {
+			model.addAttribute("orderItemForm", new OrderItemForm());
+		}
+		
+		if(!model.containsAttribute("staffForm")) {
+			model.addAttribute("staffForm", new StaffForm());
+		}
+		
+		if(!model.containsAttribute("checkoutForm")) {
+			model.addAttribute("checkoutForm", new CheckoutForm());
+		}
+		
+		if(!model.containsAttribute("quantityForm")) {
+			model.addAttribute("quantityForm", new QuantityForm());
+		}
 	}
 }
 
