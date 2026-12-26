@@ -5,6 +5,7 @@ import java.security.Principal;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
@@ -17,6 +18,8 @@ import com.example.demo.form.OrderItemForm;
 import com.example.demo.form.QuantityForm;
 import com.example.demo.form.StaffForm;
 import com.example.demo.service.OrderService;
+
+import jakarta.validation.Valid;
 
 /**
 | 功能 | Spring 接收的方法 | 網址 | 隱藏欄位 |
@@ -81,7 +84,21 @@ public class OrderController {
 	
 	// 加入明細 | POST | /orders/{orderId}/items
 	@PostMapping("/{orderId}/items")
-	public String addItem(@PathVariable Integer orderId, OrderItemForm orderItemForm) {
+	public String addItem(@PathVariable Integer orderId, 
+						  @Valid OrderItemForm orderItemForm,
+						  BindingResult bindingResult,
+						  Model model) {
+		
+		// 驗證資料
+		if(bindingResult.hasErrors()) {
+			
+			OrderDto orderDto = orderService.findById(orderId);
+			// 將資料送給前端
+			model.addAttribute("order", orderDto);
+			
+			return "detail";
+		}
+		
 		// 加入明細
 		orderService.addItem(orderId, orderItemForm);
 		
