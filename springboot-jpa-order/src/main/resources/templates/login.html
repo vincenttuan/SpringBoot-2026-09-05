@@ -15,6 +15,10 @@
 			登入時間已過期
 		</div>
 		
+		<div th:if="${param.logout}">
+			您已登入系統
+		</div>
+		
 		<form th:action="@{/login}" method="post">
 			
 			帳號: <input type="text" id="username" name="username" required /><p />
