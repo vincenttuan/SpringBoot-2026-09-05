@@ -11,6 +11,10 @@
 			登入失敗, 請重新登入
 		</div>
 		
+		<div th:if="${param.expired}">
+			登入時間已過期
+		</div>
+		
 		<form th:action="@{/login}" method="post">
 			
 			帳號: <input type="text" id="username" name="username" required /><p />

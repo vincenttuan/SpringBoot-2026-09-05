@@ -58,6 +58,11 @@ public class SecurityConfig {
 				.logoutSuccessUrl("/login?logout")
 				.permitAll());
 		
+		// 5. 同一個帳號最多只能 N 個登入
+		http.sessionManagement(session -> session
+				.maximumSessions(1)
+				.expiredUrl("/login?expired"));
+		
 		return http.build();
 	}
 	
