@@ -19,10 +19,13 @@
 			您已登出系統
 		</div>
 		
+		<p />
 		<form th:action="@{/login}" method="post">
 			
 			帳號: <input type="text" id="username" name="username" required /><p />
 			密碼: <input type="password" id="password" name="password" required /><p />
+			檢核: <input type="text" id="captcha" name="captcha" maxlength="4" required />
+			<img th:src="@{/captcha}" height="160" weight="60"><p />
 			
 			<button type="submit">登入</button> 
 			
